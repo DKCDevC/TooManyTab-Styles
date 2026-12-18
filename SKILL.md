@@ -13,7 +13,12 @@ description: >-
 ## When to Use This Skill
 - Use whenever the user asks to plan, brainstorm, script, voice, design, greybox, test, or render a **vertical `9:16` map-explainer Short** in the **TooManyTabs Style**.
 - Use whenever the user gives **feedback or corrections** on any Short or step — immediately record that feedback as a new rule in [LESSONS.md](./LESSONS.md) before proceeding.
-- **Before starting any step**, always read [LESSONS.md](./LESSONS.md) (living user rules override defaults) and consult [ANALYSIS.md](./references/ANALYSIS.md) when you need detailed reference measurements.
+- **Before starting any step**, always read [LESSONS.md](./LESSONS.md) (living user rules override defaults) and consult the modular references as needed:
+  - [ANALYSIS.md](./references/ANALYSIS.md) — Full per-video tables, shot logs & Hits-vs-Flops deltas
+  - [CAMERA_CINEMATOGRAPHY.md](./references/CAMERA_CINEMATOGRAPHY.md) — 3 camera modes, glides, framing & safe zones
+  - [LIGHTING.md](./references/LIGHTING.md) — Luma percentiles, `CIELAB L*`, `~315°` key light & vignette
+  - [COLOR_GRADING_SCIENCE.md](./references/COLOR_GRADING_SCIENCE.md) — `CIELAB a*/b*`, hue harmony & 10-second color arc
+  - [EDITING_PACING_VFX.md](./references/EDITING_PACING_VFX.md) — Cuts vs crossfades, radial blur, VHS, bloom & diegetic VFX
 
 ---
 
