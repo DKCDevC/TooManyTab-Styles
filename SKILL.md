@@ -27,7 +27,9 @@ description: >-
 | **Script Beats** | Hook **`0–12%`** (`8–11 s`) -> Setup **`12–36%`** (Cutaway #1 at **`14–20%`**) -> **Twist 1 `45–53%`** (Cutaway #2) -> **Twist 2 / Escalation `66–75%`** -> Callback Ending **`90–100%`** (Cutaway #3) | Rule of Three with **1 original recurring 2D character** who visibly evolves/ages and pays off line 1 |
 | **Voice Pace** | **`180–195 WPM`** | Narration avg **`12–16` words/sentence**; character dialogue **`3–6` words**; pauses **`0.30–0.58 s`** (`0.65–0.80 s` beat reserved for final punchline) |
 | **Camera & Shots** | **`45–55%` still** (`45–55%` moving), **`16–22` moves/min**, **`1–3` hard cuts** (exiting 2D cutaways), **`5–7` smooth transitions** | Radial-blur whip-zooms on map; `0.25–0.35 s` crossfades *into* 2D cutaways; **hard cuts** *out*; mid-video 2D cutaways **`2.0–5.0 s` max** |
-| **Visuals & Lighting** | Mean brightness **`135–175 / 255`** | Sunlit/neutral terrain + 1–2 saturated focal accents (e.g., cerulean water, crimson borders); `2–3 px` glowing white map borders; soft corner vignette on 2D cutaways |
+| **Visuals & Lighting** | Mean brightness **`135–175 / 255`**, **`CIELAB L* 55–68`**, shadow crush **`< 0.5%`**, corner vignette **`8–15%`** | Top-left (`~315°`) consistent virtual sun key light casting soft bottom-right shadows; high-key bright sky gradients on 2D cutaways |
+| **Color Science & Arc** | Neutral-warm complementary palette (**`a* -2 to +2`**, **`b* +8 to +18`**, sat `85–115 / 255`) | ~70–80% warm/light ground vs. 10–20% complementary saturated focal accent; script temporal color shifts (e.g., dip `L*` & boost sat at Twist 2 climax, cool `b*` for cold/crisis, lift `L* 68–75` for bright ending) |
+| **VFX & Transitions** | **15–20** controlled radial-blur whip-zoom bursts (`0.3–1.1 s`, sharpness drop to `100–300`, never over-blurred `< 30`) | `7–10` frame (`0.23–0.33 s`) crossfades *into* 2D cutaways, single-frame **hard cuts** *out*; VHS scanline + `1–3 px` jitter rewind (captions composited *above* VFX); `2–3 px` white country strokes + `8–12 px` feathered water/focal outer bloom; weather wipes & liquid-fill/diegetic counters |
 | **Characters & Micro-Motion** | **`90–99%`** active idle frames during still shots; **`3–5` rolling counters** (`km`, `%`, `tons`, `×2`) | Pill-bodied 2D vector rig (no neck, round head, stubby arms, no heavy black ink outlines, `1–2 px` tonal strokes + drop shadow); emotion via sclera size, flat half-lids, eyebrows, mouth |
 | **Captions (Locked)** | **`22–26 px`** cap height (`~1.2%` of `1920 px`), centered at **`Y = 1350–1410 px`** (`70–73.5%` from top) | Clean white sans-serif + subtle dark drop shadow; **`2–4` words/chunk** (`0.7–1.0 s`), synced within `0.1 s`, **`0.00 s`** to end; ***italic*** for character dialogue |
 | **Audio & Loudness** | **`-14.0 ± 0.5 LUFS`**, True Peak **`-1.5 to -1.0 dBTP`**, LRA **`2.5–3.5 LU`** | Mono voice `-19 to -18 dBFS` median; warm stereo music bed **`-20 to -15 dB` under voice**; **`2.5–3.5` clean stereo SFX / `10 s`** |
@@ -43,17 +45,18 @@ description: >-
 4. **ALWAYS** cast **1 original recurring 2D character** across **3 escalating cutaways** (`~15%`, `~50%`, `~92%`) who visually evolves/ages and delivers a double callback to line 1 and Cutaway #1.
 5. **ALWAYS** keep mid-video 2D cutaways **`≤ 5.0 s`** and exit them with a crisp **hard cut** back to the moving map.
 6. **ALWAYS** include **`3–5` animated rolling data counters** and keep characters/props/water/clouds **`90%+` alive** with idle micro-animations even when the camera is locked.
-7. **ALWAYS** maintain bright mobile-readable luminance (`135–175 / 255`), brisk narration (`180–195 WPM`), and mastered audio (`-14.0 LUFS`, `-1.5 to -1.0 dBTP`, music `-20 to -15 dB` under voice, `2.5–3.5` SFX / `10 s`).
-8. **ALWAYS** invent **100% original** stories, characters, costumes, names, logos, and scenes.
-9. **ALWAYS** stop after every single workflow step and wait for explicit user OK before moving to the next step.
-10. **ALWAYS** log every piece of user feedback into [LESSONS.md](./LESSONS.md) as a new permanent rule.
+7. **ALWAYS** maintain high-key, mobile-readable lighting & color science (`CIELAB L* 55–68`, `< 0.5%` shadow crush, `8–15%` corner vignette, consistent top-left `~315°` key light, complementary warm/neutral ground vs. saturated focal accent, and intentional 10-second color-arc shifts across twists), brisk narration (`180–195 WPM`), and mastered audio (`-14.0 LUFS`, `-1.5 to -1.0 dBTP`, music `-20 to -15 dB` under voice, `2.5–3.5` SFX / `10 s`).
+8. **ALWAYS** apply controlled, layered VFX: `0.3–1.1 s` radial-blur whip-zooms (keeping minimum sharpness `≥ 90` so frames stay readable), `7–10` frame crossfades *into* 2D cutaways and single-frame hard cuts *out*, VHS scanline rewind with captions composited *above* the distortion, `2–3 px` white border strokes + `8–12 px` feathered focal bloom, and weather/particle/liquid-fill counter VFX.
+9. **ALWAYS** invent **100% original** stories, characters, costumes, names, logos, and scenes.
+10. **ALWAYS** stop after every single workflow step and wait for explicit user OK before moving to the next step.
+11. **ALWAYS** log every piece of user feedback into [LESSONS.md](./LESSONS.md) as a new permanent rule.
 
 ### NEVER
 1. **NEVER** open on a static map, silence, or an uncaptioned first second.
 2. **NEVER** omit burned-in captions or place them inside the bottom `22%` YouTube Shorts UI zone (`Y > 1500 px`).
 3. **NEVER** let the second half (`55–90%`) become a flat chronological list without a second reversal/escalation.
 4. **NEVER** hold a static mid-video 2D cutaway longer than `5.5 s`, or waste time on one-off skit characters who never pay off.
-5. **NEVER** use a dark/murky palette (`< 110 / 255` mean brightness) or heavy black cartoon ink outlines.
+5. **NEVER** use a dark/murky analogous palette (`L* < 45`, brightness `< 110 / 255`, `> 2%` shadow crush, heavy `> 25%` corner vignette, or heavy green cast `a* < -5`), heavy black cartoon ink outlines, or disorienting over-blurred whip-zooms (`sharpness < 30`).
 6. **NEVER** drop narration below `170 WPM` or fill the script with choppy 6-word sentences separated by constant `0.45 s` pauses.
 7. **NEVER** copy any character, costume, name, logo, map sequence, or gag from the reference videos.
 8. **NEVER** skip ahead to the next workflow step without the user's explicit OK.
