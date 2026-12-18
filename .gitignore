@@ -1,0 +1,9 @@
+# Intermediate audio / video build artifacts
+*.wav
+shorts/*/audio/segments/
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+Thumbs.db
