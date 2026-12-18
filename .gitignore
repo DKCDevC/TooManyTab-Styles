@@ -1,9 +1,10 @@
-# Intermediate audio / video build artifacts
-*.wav
-shorts/*/audio/segments/
+# Keep only the TooManyTabs Style skill in this repo
+shorts/
 node_modules/
 dist/
 out/
+*.wav
+*.mp3
 *.log
 .DS_Store
 Thumbs.db
