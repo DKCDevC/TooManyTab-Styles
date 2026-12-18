@@ -1,0 +1,59 @@
+# Pipeline 1 (Code-Driven Remotion) Reference — TooManyTabs Style
+
+Locked production architecture for rendering `1080×1920 @ 30 fps` TooManyTabs Style Shorts deterministically from code.
+
+---
+
+## 1. Stack Overview
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Video Engine** | **Remotion** (React + TypeScript) | Deterministic `1080×1920`, `30 fps`, `2,400–2,850` frames (`80–95 s`) |
+| **3D Relief Map** | **MapLibre GL JS** (free satellite + DEM tiles) or **Mapbox GL** | Per-frame camera keyframes (`center`, `zoom`, `pitch`, `bearing`), glowing white country masks (`2–3 px`), animated GeoJSON focal fills (`8–12 px` bloom) |
+| **2D Cutaways & Rigs** | Modular **React + SVG** components | Pill-bodied characters (`idleBob`, `blink`, `mouthOpen`, `eyeState`, `ageVariant`), sky gradients, rolling props, subtle `10%` corner vignette |
+| **Motion & VFX** | React + CSS/SVG filters | Radial-blur whip-zoom overlay (`0.3–1.1 s`), VHS scanline + `1–3 px` jitter, weather/frost wipes, rolling counters, liquid-fill numerals |
+| **Captions** | `<DocumentaryCaptions />` driven by `word_timings.json` | `23 px` cap height (`~36 px` font-size), white `#FFF`, soft shadow, `Y = 71.9%`, *italic* flag for character dialogue, z-index above VFX |
+| **Voice & Timing** | **Edge-TTS** (`edge_tts`) + **Faster-Whisper** alignment | Narrator (`en-US-AndrewNeural` `+10%`) + Character (`en-US-ChristopherNeural`), `-58 dB` trim -> `voice.wav` + `word_timings.json` |
+| **Audio Master** | **FFmpeg** | Mix mono voice (`-18.6 dBFS`) + stereo music (`-20 to -15 dB` under voice) + stereo SFX (`2.5–3.5 / 10 s`) -> `loudnorm=I=-14:TP=-1.2:LRA=3` |
+
+---
+
+## 2. Standard `timeline.json` Schema
+
+Every Short stores a single source-of-truth `timeline.json` feeding Remotion:
+
+```json
+{
+  "meta": { "id": "short-slug", "fps": 30, "width": 1080, "height": 1920, "duration_s": 90.0 },
+  "palette": { "ground": "#E8EEF2", "accent1": "#D93829", "accent2": "#14B8D4", "sky": "#CADBDE" },
+  "scenes": [
+    {
+      "id": "hook_map",
+      "type": "map | cutaway",
+      "start_s": 0.0,
+      "end_s": 14.5,
+      "transition_in": "mid_zoom | crossfade_8f | hard_cut | whip_zoom",
+      "camera_keyframes": [
+        { "t": 0.0, "lng": 20.225, "lat": 67.855, "zoom": 4.2, "pitch": 45, "blur": 0.35 },
+        { "t": 2.8, "lng": 20.225, "lat": 67.855, "zoom": 11.5, "pitch": 55, "blur": 0.0 }
+      ],
+      "counters": [{ "start_s": 7.5, "end_s": 10.0, "from": 0, "to": 3.0, "suffix": " km" }],
+      "vfx": [{ "type": "vhs_rewind", "start_s": 13.5, "end_s": 14.4 }]
+    }
+  ],
+  "sfx": [
+    { "t": 0.26, "file": "whoosh_open.wav", "gain_db": -10.5 }
+  ],
+  "captions_file": "./audio/word_timings.json"
+}
+```
+
+---
+
+## 3. Step-to-Pipeline Mapping
+
+- **Step 3 (`voice`):** `generate_voice.py` -> `audio/voice.wav`, `audio/voice.mp3`, `audio/word_timings.json`.
+- **Step 4 (`look`):** Palette JSON + SVG character states (`act1`, `act2`, `act3`) + static lookboard PNGs.
+- **Step 5 (`greybox`):** `timeline.json` + fast Remotion draft render (`720p` or low-bitrate preview) with approved voice.
+- **Step 6 (`test frames`):** `npx remotion still` at key timestamps (`0.00 s`, `0.50 s`, Cutaways #1–#3, Twist 2, rolling counter) -> verify `CIELAB L* 55–68` and caption safe zone.
+- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render + FFmpeg `-14.0 LUFS` audio master mux -> final `.mp4` + automated QA check.

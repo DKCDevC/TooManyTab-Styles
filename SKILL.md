@@ -15,10 +15,15 @@ description: >-
 - Use whenever the user gives **feedback or corrections** on any Short or step — immediately record that feedback as a new rule in [LESSONS.md](./LESSONS.md) before proceeding.
 - **Before starting any step**, always read [LESSONS.md](./LESSONS.md) (living user rules override defaults) and consult the modular references as needed:
   - [ANALYSIS.md](./references/ANALYSIS.md) — Full per-video tables, shot logs & Hits-vs-Flops deltas
+  - [SCRIPT_STORYTELLING.md](./references/SCRIPT_STORYTELLING.md) — Hook formula, 2-twist structure, Rule-of-Three arc & sentence rhythm
+  - [CHARACTER_ART_MOTION.md](./references/CHARACTER_ART_MOTION.md) — Pill-character SVG anatomy, facial emotion library & idle micro-motion
   - [CAMERA_CINEMATOGRAPHY.md](./references/CAMERA_CINEMATOGRAPHY.md) — 3 camera modes, glides, framing & safe zones
   - [LIGHTING.md](./references/LIGHTING.md) — Luma percentiles, `CIELAB L*`, `~315°` key light & vignette
   - [COLOR_GRADING_SCIENCE.md](./references/COLOR_GRADING_SCIENCE.md) — `CIELAB a*/b*`, hue harmony & 10-second color arc
   - [EDITING_PACING_VFX.md](./references/EDITING_PACING_VFX.md) — Cuts vs crossfades, radial blur, VHS, bloom & diegetic VFX
+  - [CAPTIONS_TYPOGRAPHY.md](./references/CAPTIONS_TYPOGRAPHY.md) — Understated documentary captions (`23 px`, *italic*) & diegetic map typography
+  - [SOUND_AUDIO_MIX.md](./references/SOUND_AUDIO_MIX.md) — `180–195 WPM` voice, pauses, music ducking, SFX & `-14 LUFS` FFmpeg master
+  - [PIPELINE_REMOTION.md](./references/PIPELINE_REMOTION.md) — Pipeline 1 Remotion + MapLibre + SVG + `timeline.json` build architecture
 
 ---
 
