@@ -85,3 +85,37 @@ A real studio foley/SFX pack (**880 `.wav` files, ~809 MB**) is installed locall
 - **ALWAYS** strip dead internal TTS pauses (`silenceremove`) while preserving the `0.65–0.75 s` comedic beat before the final callback line.
 - **ALWAYS** land the first loud SFX whoosh by `0.35 s`.
 - **NEVER** let narration drop below `170 WPM` or bury voice under music louder than `-14 dB` relative to speech.
+
+---
+
+## 6. Multi-Ref Universal Audio Laws (Ref #1 vs. Ref #2 Japan)
+
+Measured across both viral references (`H:\Video\japan_ref_analysis.md`) — separates rock-solid invariants from context-driven dynamics:
+
+| Metric | Ref #1 (*Giant Lake*) | Ref #2 (*Japan Electricity*) | Universal Audio Rule |
+| :--- | ---: | ---: | :--- |
+| **Loudness (LUFS)** | `-14.03 LUFS` | **`-14.08 LUFS`** | **`-14.0 ± 0.1 LUFS`** |
+| **True Peak (`dBTP`)** | **`-1.11 dBTP`** | **`-1.11 dBTP`** | **`-1.1 dBTP` ceiling** (`-1.5 dBTP` pre-AAC target) |
+| **LRA / Clip Samples** | `2.70 LU` / `0` | **`2.40 LU` / `0`** | **`2.4–3.0 LU`**, `0` clip |
+| **Pauses `≥ 250 ms`** | `8` (max `0.40 s`) | **`21` (`0.25–0.35 s`, max `0.55 s`)** | **Flexible:** `7–21` short natural breaths `≤ 0.55 s` (`0.65–0.75 s` strictly for final callback beat) |
+| **`F0` Mean / Std (`st`)** | `144.0 / 38.4 Hz` (`10.81`) | **`145.3 / 39.0 Hz` (`11.39`)** | **`~145 / 39 Hz` (`10.5–11.5 st`)** |
+| **Centroid / Rolloff 85%** | `2345.6 / 4974.2 Hz` | **`2131.6 / 4069.8 Hz`** | **`2100–2400 Hz` / `4000–5000 Hz`** |
+| **Air Mono / Side (`6–16 kHz`)** | `-32.80 / -52.15 dBFS` | **`-33.40 / -54.89 dBFS`** | Reference only — **Rule #9 strictly forbids white-noise air shimmer** |
+| **Stereo `Side − Mid`** | `-27.73 dB` | **`-24.95 dB`** *(crisis **`-22.70 dB`**)* | Widen stereo field during disaster/electrical beats |
+| **SFX / 10 s (side spikes)** | `2.74 / 10 s` | **`5.22 / 10 s`** (`51` hits) | Base `2.5–3.5 / 10 s`; **crisis bursts up to `5.2 / 10 s`** (`0.45–0.90 s` apart) |
+
+### 6.1 Ref #2 Per-Segment Expressive Voice Profile
+
+| Segment | Dur | RMS | Peak | `F0` mean / std (`st`) | Centroid / Rolloff | `Side − Mid` | Pauses |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Hook Map (`0–18.5 s`)** | `18.5 s` | `-16.81` | `-1.14` | `148.1 / 38.4 Hz` (`11.12`) | `2186 / 4307 Hz` | `-27.75 dB` | `5` |
+| **Vintage Map (`19–38.5 s`)** | `19.5 s` | `-16.78` | `-1.31` | `140.5 / 37.6 Hz` (`11.76`) | `2292 / 4253 Hz` | `-25.77 dB` | `4` |
+| **Cutaway #1 Factory (`38.5–46 s`)** | `7.5 s` | **`-16.60`** | `-1.18` | **`170.1 / 54.8 Hz` (`13.00`)** | `2265 / 4231 Hz` | `-30.44 dB` | `3` |
+| **Vintage Map (`46–54.5 s`)** | `8.5 s` | `-17.66` | `-1.22` | `143.1 / 47.1 Hz` (`12.26`) | `2129 / 4199 Hz` | `-24.16 dB` | `1` |
+| **Cutaway #2 Diet (`55–63.5 s`)** | `8.5 s` | `-17.65` | `-1.44` | **`135.8 / 34.4 Hz` (`9.66`)** | `1970 / 3488 Hz` | `-28.89 dB` | `1` |
+| **Crisis Map (`63.5–97.6 s`)** | `34.1 s` | `-17.26` | `-1.15` | `140.2 / 34.5 Hz` (`10.03`) | `2092 / 4145 Hz` | **`-22.70 dB`** | `6` |
+
+- **Confirmed Expressive Pattern Across Both Viral Refs:**
+  1. **Cutaway #1 Pitch Jump:** Sharp lift in mean & spread vs. Map narrator (`Ref #1: 152.5 / 57.8 Hz`, `Ref #2: 170.1 / 54.8 Hz` vs. `~141 / 38 Hz`).
+  2. **Dark/War Mood Dip:** Lower pitch & darker spectrum on sombre eras (`1945` post-war Diet drops to `135.8 Hz`, `Centroid 1970 Hz`).
+  3. **Crisis Stereo Expansion:** Continuous disaster/electrical real-SFX bursts open `Side − Mid` to `-22.70 dB` (`Air Side -51.8 dBFS`) without needing any synthetic hiss.

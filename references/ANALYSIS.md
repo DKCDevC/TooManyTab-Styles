@@ -175,3 +175,59 @@
 1. **Overrides:** None — follow the measured viral Hit (`ref 2`) grammar strictly.
 2. **Captions:** Locked to `ref 2`'s exact understated white documentary look (`~23 px` cap height / `1.2%` of `1920 px` height, subtle dark drop shadow, centered at `70–74%` Y, regular for narrator, *italic* for character dialogue).
 3. **Target Runtime & Pipeline:** Locked to **`80–95 s` only** (sweet spot `85–92 s`, ~`250–295` words at `180–195 WPM`) using **Pipeline 1 (Code-Driven)**: Remotion (React/TS) + MapLibre/Mapbox 3D relief maps + modular SVG pill-character rigs + TTS with word-level alignment + FFmpeg `-14 LUFS` audio mastering.
+
+---
+
+## 6. Ref #2 (Viral) — `Why Half of Japan Runs on Different Electricity.mp4`
+
+Added `2026-12-20` (`H:\Video\japan_ref_analysis.md`) to separate **universal viral laws** from **theme-specific desert choices** measured in Ref #1 (`Giant Lake`).
+- **Specs:** `97.62 s` (`2,929` frames @ `30.00 fps`), `1080×1920` (`9:16`), `AV1` + `AAC 44.1 kHz` stereo, `12.87 MB`.
+- **Script (`faster-whisper base.en`):** **`292` words**, **`179.5 WPM`**, `18` segments (`16.2` words/segment), first word `"Japan"` at **`0.00 s`**.
+
+### 6.1 Cross-Ref Comparison: Ref #1 (*Giant Lake*) vs. Ref #2 (*Japan Electricity*)
+
+| Metric | Ref #1 (*Giant Lake*) | Ref #2 (*Japan Electricity*) | Universal / Mode Rule |
+| :--- | ---: | ---: | :--- |
+| **Duration** | `91.18 s` | **`97.62 s`** | Viral range: **`85–98 s`** |
+| **Words / WPM** | `~283` · `186.2 WPM` | **`292` · `179.5 WPM`** | **Universal:** `178–195 WPM`, `~275–295` words |
+| **First Word / Caption** | `0.04 s` / `0.00 s` | **`0.00 s` / `0.00 s`** | **Universal:** active at `0.00 s` |
+| **Loudness (LUFS)** | `-14.03 LUFS` | **`-14.08 LUFS`** | **Universal:** `-14.0 ± 0.1 LUFS` |
+| **True Peak (`dBTP`)** | **`-1.11 dBTP`** | **`-1.11 dBTP`** | **Universal:** exact `0.00 dB` match (`-1.5` pre-AAC target) |
+| **LRA / Clip Samples** | `2.70 LU` / `0` | **`2.40 LU` / `0`** | **Universal:** `2.4–3.0 LU`, `0` clip |
+| **Pauses `≥ 250 ms`** | `8` (max `0.40 s`) | **`21` (`0.25–0.35 s`, max `0.55 s`)** | **Flexible:** `7–21` short steady breaths `≤ 0.55 s` |
+| **`F0` mean / std (`st`)** | `144.0 / 38.4 Hz` (`10.81`) | **`145.3 / 39.0 Hz` (`11.39`)** | **Universal:** `~145 / 39 Hz` (`10.5–11.5 st`) |
+| **Centroid / Rolloff 85%** | `2345.6 / 4974.2 Hz` | **`2131.6 / 4069.8 Hz`** | `2100–2400 Hz` / `4000–5000 Hz` |
+| **Air Mono / Side (`6–16 kHz`)** | `-32.80 / -52.15 dBFS` | **`-33.40 / -54.89 dBFS`** | Reference only (Rule #9: NEVER add white-noise hiss) |
+| **Side − Mid Stereo** | `-27.73 dB` | **`-24.95 dB`** *(crisis `-22.7 dB`)* | Widens sharply during crisis SFX bursts |
+| **SFX / 10 s (side spikes)** | `2.74 / 10 s` | **`5.22 / 10 s`** (`51` hits) | Scales up during earthquake/electrical sequences |
+| **Opening `f0→f5 MAD`** | `11.98` | **`14.11`** (`7.1–10.0` across `0–1.0 s`) | **Universal:** `≥ 11.5`, rising brightness `52.5 → 76.7` |
+| **Optical Flow Moving %** | `53.6%` | **`28.7%`** | **Mode-dependent:** split-map stays calmer so glows read |
+| **`CIELAB L*` / `a*` / `b*`** | `59.30` / `+0.24` / `+12.14` | **`34.85` / `-1.80` / `-3.74`** | **Dual Mode:** High-Key vs. Moody Glow (`a*` stays neutral) |
+| **Saturation Mean / P90** | `91.1 / 117.7` | **`139.38 / 210.56`** | High complementary orange vs. electric-blue contrast |
+| **Vignette / Crush** | `13.3% / 0.09%` | **`38.5% / 1.29%`** | Deeper vignette on dark glow maps |
+| **Laplacian Sharpness (med)** | `165.3` | **`2143.5`** (`P10 623.8` / `P90 5264.9`) | Ultra-crisp glowing coastlines & grid lines |
+| **Canny Edge %** | `7.55%` | **`5.99%`** | **Universal:** `≥ 5.0%` |
+| **Caption Band White %** | `5.70%` | **`5.85%`** | **Universal:** `~5.8%` at `Y ≈ 71.9%` |
+
+### 6.2 Opening Second Telemetry (`0.00–1.00 s`)
+- `f0 (0.000 s)`: luma `52.5`, first word `"Japan"` already speaking, mid-zoom active.
+- `f1 (0.033 s)`: luma `52.0`, `MAD 8.50`.
+- `f5 (0.167 s)`: luma `52.6`, `MAD 7.52` (`f0→f5 MAD = 14.11`).
+- `f15 (0.500 s)`: luma `60.6`, `MAD 8.92` — **first SFX hits at `0.50 s`**.
+- `f20 (0.667 s)`: luma `69.5`, `MAD 9.97` (peak zoom velocity).
+- `f30 (1.000 s)`: luma `76.7`, `MAD 7.14` (`+46%` luminance lift in `1.0 s`).
+
+### 6.3 Full Shot Log (`0.0–97.6 s`)
+
+| Window | Share | Segment | Color Mode (`L* / Sat`) | Key Visual & Storytelling Beats |
+| :--- | ---: | :--- | :--- | :--- |
+| `0.0–18.4 s` | `19%` | **Hook Map** | Dark Glow (`28–33` / `190–207`) | Glowing split line + **two pill workers (`50`/`60`) standing directly on the map** (`5 s`), `33 Hz / 60 times` socket (`10 s`), `Sea of Japan / Pacific Ocean`, `140 miles` border (`15 s`) |
+| `18.4–26.1 s` | `8%` | **Vintage Map** | Parchment (`38–42` / `52–56`) | White serif `1890`, muted orange/blue regions, 4 generators across Japan (`25 s`) |
+| `26.1–38.4 s` | `13%` | **Whip-Pan + Vintage** | Parchment (`44–45` / `63–72`) | `1895` Tokyo orders from Germany → **cross-continent whip-pan (`30 s`)** → `1897` Osaka orders from America + workers on `Tokyo / Osaka` (`35 s`) |
+| `38.4–45.9 s` | `8%` | **Cutaway #1 (`7.5 s`)** | Warm Brick (`45` / `88`) | Sun shafts across brick factory, spinning copper generator, waving US flag (`60`), italic quote (*“German. Very modern. American. Even better.”*) + `F0` spike **`170.1 / 54.8 Hz`** |
+| `45.9–54.7 s` | `9%` | **Expansion Map** | Parchment → Glow (`40–45` / `55–112`) | Orange East & blue West grids collide at river beside Mount Fuji |
+| `54.7–63.2 s` | `9%` | **Cutaway #2 (`8.5 s`)** | **`1939` wood → `1945` sepia (`28–34` / `87→66`)** | Same Diet courtroom morphs from rich warm `1939` wood into war-torn `1945` olive-grey (boarded windows, wall cracks, swinging bare bulb) while officials keep holding `50 Hz / 60 Hz` signs |
+| `63.2–73.8 s` | `11%` | **Compromise Map** | Dark Glow (`32–33` / `189–198`) | `1965` converter stations on the border with blue/yellow lightning arcs |
+| `73.8–82.9 s` | `9%` | **Twist 2 Crisis** | Dark Glow Peak (`28` / `211`) | March 2011 earthquake & tsunami cut 1/3 of East's power; rapid electrical SFX bursts (`~1.5 hit/s`) |
+| `82.9–88.3 s` | `5%` | **Spotlight Crowd** | Dark Spotlight (`14–22` / `141–207`) | Map darkened (`L* 14`), Tokyo region gold-outlined + **`~26` crisp white person silhouettes** for `40 million+` (`85 s`) |
+| `88.3–97.6 s` | `9%` | **Callback Ending** | Dark Glow (`29–31` / `194–212`) | `2021` doubled to `2.1 GW`; **exact same `50`/`60` pill workers return on the map** (`95 s`) for the final callback line |

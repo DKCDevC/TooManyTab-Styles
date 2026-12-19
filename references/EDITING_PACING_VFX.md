@@ -47,3 +47,22 @@ Measured frame-by-frame from `ref 2` (Hit) vs. `ref 1` (Flop) using MAD cut dete
 - **ALWAYS** composite captions above VHS/weather VFX layers, and pair map focal fills with `2–3 px` white strokes or `8–12 px` soft bloom.
 - **ALWAYS** keep whip-zoom radial blur controlled (`0.3–1.1 s`, min sharpness `≥ 90`) and idle character/environment motion `≥ 90%` active.
 - **NEVER** over-blur transitions into unreadable smears (`sharpness < 30`) or let `> 5 s` pass without a visual/graphic/caption beat.
+
+---
+
+## 4. Ref #2 (Japan Electricity) Signature Techniques
+
+Measured from `Why Half of Japan Runs on Different Electricity.mp4` (`H:\Video\japan_ref_analysis.md`) — expand the visual toolkit beyond Ref #1's desert template:
+
+1. **Sustained `1.0 s` Opening Motion (`f0–f30`):**
+   - `f0` opens already mid-zoom (`luma 52.5`), keeping per-frame `MAD` at **`7.1–10.0`** through `1.00 s` (`f0→f5 MAD = 14.11`), lifting brightness **`+46%` (`52.5 → 76.7`)** while opening narration starts at `0.00 s`.
+2. **On-Map Recurring Characters (Hook & Callback):**
+   - Stand two recurring pill-bodied characters (`50` orange-hat vs. `60` blue-hat) **directly on the satellite map** at `5 s` (Hook) and bring the exact same pair back at `95 s` (Callback), shooting arcs or holding symbols without leaving the map.
+3. **Cross-Continent Whip-Pan (`30 s`):**
+   - Connect origin & destination countries (e.g., Germany → Japan) with a full-frame directional motion-blur swipe instead of cutting.
+4. **Same-Set Era Morph Cutaway (`7.5–8.5 s` Exception):**
+   - Longer dual-character cutaways (`7.5 s` brick factory with diagonal sun shafts + spinning copper wheel + waving flag; `8.5 s` Parliament courtroom) work WITHOUT hurting retention **ONLY when the environment actively morphs every `~3.5 s`** — e.g., `1939` rich warm wood courtroom transforming at `58.1 s` into `1945` bombed olive-grey (wall cracks, boarded windows, swinging naked bulb) while characters hold the same signs (`50 Hz / 60 Hz`).
+5. **Spotlight Crowd-Dot Infographic (`82.9–88.3 s`):**
+   - Darken the entire map to **`L* 14.0`**, trace the focal region (`Tokyo/Kanto`) in glowing gold, and pack **`~26` crisp white human silhouettes** inside the outline under the hero number (`40 million+`).
+6. **Mode B Static Split-Map Allowance:**
+   - When two glowing territories/grids face off with moving lightning arcs, waves, or pulses, **`flow_moving_pct`** may sit as low as **`27–30%`** (`Ref #2: 28.7%`) — crisp static framing (`Laplacian sharpness median 2143.5`) maximizes glowing-line readability.

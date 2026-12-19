@@ -90,3 +90,24 @@
   - **ALWAYS (Landmark & Pill Anti-Overlap):** Offset adjacent 3D map miniatures horizontally (`±75–90 px`) whenever both are visible, place alert/status pills cleanly away from tall tower silhouettes (`opacity ≥ 0.9`), and clip arched cutaway window interiors with `<clipPath>` matching the exact border radius.
   - **ALWAYS (Early Macro / Full-Bleed Detail LOD):** Bring mid-tier `z=7/8` map plates in early (`zoom 5.8–6.8`) so `1–2 s` zoom never blurs, and hold high-res `z=11` detail crossfades until full viewport coverage (`zoom ≥ 10.6`) so zero rectangular edges ever appear.
   - **ALWAYS (Final MP4 Visual Audit):** After Step 7 encoding, ALWAYS extract and inspect **5–6 frames directly from the final MP4** (including every rolling counter peak, landmark pair, VHS transition, and `1.5–2.0 s` post-open zoom) before delivering.
+
+### Rule #11 — Multi-Ref Dual Visual Modes, Extended Cutaway Techniques & Flexible Pacing (Ref #2 Japan, 2026-12-20)
+- **Trigger / Context:** Deep forensic analysis of a second viral reference (`H:\Video\Why Half of Japan Runs on Different Electricity.mp4`, `97.62 s`, `292` words, `H:\Video\japan_ref_analysis.md`) proved which rules are universal vs. theme-dependent, preventing overfitting to Ref #1's desert palette.
+- **Rule:**
+  - **ALWAYS (Universal Cross-Ref Laws — Both Viral Refs):**
+    - Runtime **`85–98 s`** (`91.18 s` / `97.62 s`), **`178–195 WPM`** (`186.2` / `179.5 WPM`), **`~275–295` words**, **`14–16.5` words/sentence**, first word + caption at **`0.00 s`**, caption band white **`~5.8%`** (`5.70%` / `5.85%`) at `Y ≈ 71.9%`.
+    - Audio master: **`-14.0 ± 0.1 LUFS`** (`-14.03` / `-14.08`), True Peak **`-1.1 dBTP`** ceiling (`-1.5 dBTP` pre-AAC target, `0` clip), **`LRA 2.4–3.0 LU`**, `F0` **`~145 Hz / Std ~39 Hz (10.5–11.5 st)`**, Centroid **`2100–2400 Hz`**, Rolloff 85% **`4000–5000 Hz`**.
+    - Expressive **Cutaway #1 spike**: raise pitch/variance sharply vs. Map narrator (`Ref #1: 152.5 / 57.8 Hz` vs. `143.0 / 37.7 Hz`; `Ref #2: 170.1 / 54.8 Hz` vs. `140.5 / 37.6 Hz`).
+    - Visual punch: `opening_mad_f0_f5 ≥ 11.5` (`11.98` / `14.11`), sustained opening motion across `0.00–1.00 s`, and `Canny edge ≥ 5.0%` (`7.55%` / `5.99%`).
+  - **ALWAYS (Pick Theme-Appropriate Visual Mode — Do NOT Overfit to Desert):**
+    - **Mode A — High-Key Daylight** *(geography/nature/daylight stories like Giant Lake, Whittier)*: `CIELAB L* 55–68`, `Sat 85–115`, vignette `8–15%`, crush `< 0.5%`, `flow_moving_pct 48–60%`.
+    - **Mode B — Moody Glow / Night Map** *(grids, infrastructure, conflict, night stories like Japan Electricity)*: **`L* 28–36`** (global `34.85`, spotlight `14.0`), **`Sat 139–212`**, cool dark ocean (`b* -3.74`), `vignette` up to **`38.5%`**, `crush ≤ 1.3%`, `flow_moving_pct 27–55%` (static split-map lets glowing borders/arcs shine!).
+    - **Mode C — Vintage Parchment & Era Morph** *(historical flash-backs)*: Parchment map (`1890s`, `L* 38–45`, `Sat 52–72`) and warm-to-war-torn sepia morph (`1939` wood `Sat 87` → `1945` olive-grey `Sat 66`, `L* 28–34`).
+  - **ALWAYS (Flexible Natural Pacing & Crisis Stereo SFX):**
+    - Allow **`7–21` short natural breaths** (`0.25–0.35 s`, max `≤ 0.55 s`; `Ref #1: 8`, `Ref #2: 21`), reserving `0.65–0.75 s` strictly for the final callback beat.
+    - Scale stereo SFX density up to **`5.2 / 10 s`** (`0.45–0.90 s` intervals, `Side − Mid` widening to **`-22.7 dB`**) during disaster/electrical/crisis beats — **still strictly obeying Rule #9 (zero white-noise hiss)**.
+  - **ALWAYS (Optional Ref #2 Signature Techniques):**
+    1. **On-Map Recurring Characters** standing directly on the satellite map at Hook and returning identically at Callback.
+    2. **Cross-Continent Whip-Pan** (motion-blurred global swipe connecting origin & destination).
+    3. **Same-Set Era Morph Cutaway** (`7.5–8.5 s` dual-character cutaways are permitted ONLY when visuals actively transform every `~3.5 s`, e.g., `1939 → 1945` cracked walls, boarded windows, swinging bulb).
+    4. **Spotlight Crowd-Dot Infographic** (darken entire map to `L* ~14`, gold-outline target region, fill with `~26` crisp white person silhouettes under big population stat).

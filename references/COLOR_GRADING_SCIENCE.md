@@ -42,3 +42,17 @@ Instead of a static flat grade, `ref 2` shifts color temperature and lightness t
 - **ALWAYS** build a complementary figure-ground split (~70–80% bright/warm neutral terrain vs. 10–20% saturated focal accent).
 - **ALWAYS** script at least 2–3 intentional temporal color shifts: keep global **`a*` in `-2.5 to +2.5`** (apply warm land LUT for green forest/PNW maps), hold Twist 2 peak saturation **`≥ 95`** (use crisp crimson + soft atmospheric mist, never muddy grey storm wash), and balance blue-water endings with a warm sunlit sand/dock foreground (`25–35%` bottom) so **`Ending b* ≥ +2.0`**.
 - **NEVER** allow a muddy dark-green/brown cast (`L* < 45` or `a* < -4.0`), a washed-out Twist 2 (`sat < 80`), or an icy cold blue ending (`b* < 0`).
+
+---
+
+## 5. Multi-Ref Color Modes (From Ref #2 — Japan Electricity)
+
+Do **NOT** force Ref #1's desert luminance (`L* 55–68`) onto night, power-grid, or historical stories. Select the mode matching the subject while keeping `a*` neutral (`-2.5 to +2.5`):
+
+| Color Mode | Best For | `CIELAB L*` | `a* / b*` | Saturation (`0–255`) | Vignette / Crush | Reference Anchor |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Mode A — High-Key Daylight** | Geography, lakes, towns, nature | **`55–68`** | `a* -2..+2`, `b* +8..+18` *(Ending `≥ +2.0`)* | `85–115` | `8–15%` / `< 0.5%` | Ref #1 *Giant Lake* (`L* 59.30`, `Sat 91.1`), *Whittier V2* (`L* 63.6`) |
+| **Mode B — Moody Glow / Night Map** | Power grids, geopolitics, crisis, neon accents | **`28–36`** *(spotlight `14.0`)* | `a* -2..+1`, cool sea `b* ≈ -3.7` (`#0e3a5c`) | **`139–212`** *(orange vs. electric blue)* | **`≤ 38.5%`** / `≤ 1.3%` | Ref #2 *Japan Electricity* (`L* 34.85`, `P90 Sat 210.56`, `Edge 5.99%`) |
+| **Mode C — Vintage Parchment & Era Morph** | `1890s` flashbacks & war-to-post-war cutaways | Parchment **`38–45`** · Sepia **`28–34`** | Warm wood → olive-grey shift | Parchment **`52–72`** · Morph **`87 → 66`** | Soft archival vignette | Ref #2 `1890` map (`18.4–38.4 s`) & `1939 → 1945` Diet morph (`54.7–63.2 s`) |
+
+- **Universal Rule Across ALL Modes:** Maintain **high complementary contrast** (e.g., orange `50 Hz` East vs. electric-blue `60 Hz` West on dark ocean, OR tan desert vs. cerulean lake) and keep `a*` near neutral (`-2.5` to `+2.5`). Dark frames are ONLY valid in Mode B/C when glowing data accents or spotlights drive crisp readability (`Canny edge ≥ 5.0%`).
