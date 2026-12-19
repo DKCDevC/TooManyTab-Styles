@@ -82,3 +82,11 @@
   - **NEVER** inject filtered white-noise/hiss layers to hit synthetic `Air Side` or `Spectral Centroid` targets, and NEVER boost TTS treble past `+3 dB` without a de-esser. **Clean ear-verified audio always overrides spectral metrics.**
   - **ALWAYS** process TTS voice with smooth de-essed EQ: `highpass=f=85,equalizer=f=300:t=q:w=1.2:g=-2.6,equalizer=f=2400:t=q:w=1.0:g=1.6,equalizer=f=5200:t=q:w=1.4:g=-1.2,highshelf=f=7500:g=2.4,deesser=i=0.45:m=0.5:f=0.55,lowpass=f=13500`, and low-pass outdoor/urban ambience beds at `6000 Hz` (`-31 to -32 dB`).
   - **ALWAYS** give **Cutaway** character lines distinct pitch/energy separation from the Map narrator (e.g., Act 1 cheerful `+10%`, Act 2 surprised `+22%`, Act 3 deadpan), and master via **2-pass linear `loudnorm=I=-14:TP=-1.5:LRA=4`** so final AAC stays safely below `-1.0 dBTP` with zero clipping.
+
+### Rule #10 — Anti-Clip Counters, Anti-Overlap Landmarks & Post-Render Frame Audit (2026-12-20)
+- **Trigger / Context:** Post-render visual audit of `whittier_alaska_toomanytabs_final.mp4` caught clipped SVG `"270 people"` counter (`width={520}`), `"GATE LOCKED"` pill hidden behind 3D `Begich Towers`, overlapping twin towers in `1964`, and visible rectangular `z=11` plate edge during zoom (`1.8 s`).
+- **Rule:**
+  - **ALWAYS (Counter SVG Width):** Size liquid-fill counter `<svg>` width to **`≥ 920 px`** (`viewBox="0 0 960 160"`, `fontSize ≤ 106 px`) so multi-word counters like `"270 people"`, `"10:30 PM"`, or `"80 mph"` NEVER clip at left/right edges.
+  - **ALWAYS (Landmark & Pill Anti-Overlap):** Offset adjacent 3D map miniatures horizontally (`±75–90 px`) whenever both are visible, place alert/status pills cleanly away from tall tower silhouettes (`opacity ≥ 0.9`), and clip arched cutaway window interiors with `<clipPath>` matching the exact border radius.
+  - **ALWAYS (Early Macro / Full-Bleed Detail LOD):** Bring mid-tier `z=7/8` map plates in early (`zoom 5.8–6.8`) so `1–2 s` zoom never blurs, and hold high-res `z=11` detail crossfades until full viewport coverage (`zoom ≥ 10.6`) so zero rectangular edges ever appear.
+  - **ALWAYS (Final MP4 Visual Audit):** After Step 7 encoding, ALWAYS extract and inspect **5–6 frames directly from the final MP4** (including every rolling counter peak, landmark pair, VHS transition, and `1.5–2.0 s` post-open zoom) before delivering.
