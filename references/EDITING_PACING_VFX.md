@@ -80,3 +80,35 @@ Verified across all **3,041 frames** (`H:\Video\port_city_ref_analysis.md`):
 3. **Dual-Unit Rotated Route & Elevation Labels:** Yellow bold imperial primary + smaller white metric line (`41 mi / 66 km`, `80 mi / 130 km`, `50 mi / 80 km`, `21 ft / 6.4 m`) aligned parallel to white distance strokes.
 4. **Golden Urban-Grid Bloom & Spark Telegraph:** Radiating gold road network under skyscraper clusters (`t_05.00s`), plus a motion-trailed yellow spark flying from Washington (President Wilson pressing red button) to Houston (cannon smoke puff at `t_88.00s`).
 5. **Barrier-Island Casualty Row (`6,000+`):** `~20` white/red torso person icons lined tightly along the island shore (`t_56.00s`) + **4 crisp hard cuts** (`16.53, 43.93, 54.13, 68.10 s`) framing every historical/cutaway chapter.
+
+---
+
+## 6. Pure-Code Vintage Parchment Map Recipe (Optional — Mode C)
+
+Use this **5-layer Remotion / SVG / CSS stack** whenever a scene flashes back to `1880s–1940s` history (verified against Ref #2 `1890s` & Ref #3 `1880–1914` frames — hits `L* 51–56`, `Sat 66–84`, `vignette 30–35%`, `crush < 0.1%`):
+
+1. **Base Satellite Map Layer (CSS Filter):**
+   - Keep full-bleed MapLibre/satellite relief tiles underneath so real topography remains readable:
+     ```css
+     filter: sepia(0.58) saturate(0.42) brightness(1.06) contrast(0.92) hue-rotate(-8deg);
+     ```
+2. **Parchment Land & Muted Ocean Tint Overlay:**
+   - Blend a warm paper tint (`#cbb693` at `opacity: 0.28`, `mixBlendMode: "multiply"` or `"color"` on land masks) so lush green satellite land shifts into aged tan (`#b79f79`–`#9a8665`).
+   - Tint ocean/water polygons to dusty slate-blue (`#516c7b`–`#465c67`, `opacity: 0.45–0.65`) — **never** bright modern cyan in historical arcs.
+3. **Procedural Paper Grain Overlay (Pure SVG, Zero Image Assets):**
+   ```tsx
+   <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.16, mixBlendMode: "multiply", pointerEvents: "none" }}>
+     <filter id="parchment-grain">
+       <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+       <feColorMatrix type="saturate" values="0.15" />
+     </filter>
+     <rect width="100%" height="100%" filter="url(#parchment-grain)" fill="#d6c4a0" />
+   </svg>
+   ```
+4. **Ink Coastlines, Rivers & Period Year Stamps:**
+   - Stroke key borders, bays, and rivers with thin sepia ink (`#3b2e22`, `1.2–2.0 px`, `opacity: 0.55–0.75`).
+   - Render historical dates (`1890`, `1913`, `January 1901`, `1914`) in warm cream **vintage serif** (`#f6efd9`, `72–96 px` display, subtle dark drop shadow).
+5. **Corner Vignette & Era Transitions:**
+   - Radial vignette `rgba(28, 20, 12, 0)` from `45%` → `rgba(28, 20, 12, 0.42)` at `100%` (keeps center crisp while aging corners without crushing shadows).
+   - **Into Vintage:** `0.25–0.35 s` VHS rewind *or* single-frame **hard cut** right after the hook question (`Ref #3: 16.53 s`).
+   - **Back to Modern:** Crossfade (`0.3–0.5 s`) or whip-zoom directly back to full-saturation satellite tiles (`#0e3a5c` / `#238ed4`).

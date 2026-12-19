@@ -120,8 +120,8 @@
     - Opening `f0→f5 MAD ≥ 12.0` (`11.98` / `14.11` / **`15.85`**) with sustained zoom blur across `0.00–1.50 s`, `Canny edge 6.0–7.6%` (`7.55%` / `5.99%` / `6.52%`), shadow crush **`< 0.1%`** (`0.064%` in Ref #3).
     - **Expressive Cutaway #1 spike (3/3 refs confirmed):** jump pitch mean `+15..+45 Hz` vs. Map narrator (`Ref #1: 152.5 Hz`, `Ref #2: 170.1 Hz`, **`Ref #3: 194.8 / 68.1 Hz, 14.95 st`**).
     - **Tight Pacing Option:** `6` pauses `≥ 250 ms` (max `0.33 s`) in Ref #3; stereo SFX can surge to **`5.82 / 10 s`** (`Side − Mid -16.55 dB` during crisis map, `-19.86 dB` during storm rain — still NO synthetic white-noise hiss per Rule #9!).
-  - **ALWAYS (Ref #3 Signature Pure-Code Visual Toolkit):**
-    - **Crisp `2–4 px` Dark Vector Outlines (`#231f20`)** on 2D cutaway characters, ships, houses, props, and on-map miniatures so they pop like stickers over satellite & parchment maps (`Laplacian median 1133.5`).
+  - **OPTIONAL — Use When Theme Fits (Ref #3 Pure-Code Toolkit, do NOT force on unrelated topics):**
+    - **Crisp `2–4 px` Dark Vector Outlines (`#231f20`)** on 2D cutaway characters, ships, houses, props, and on-map miniatures when aiming for sticker-like separation over textured maps (`Laplacian median 1133.5`).
     - **Dual Symmetrical Engineering Cross-Sections:** reuse the exact same layered soil strata + pebble/riprap SVG cross-section twice — dark storm surge (`L* 26–34`, rain, water ruler) followed by sunlit reconstruction (`L* 62.1`, curved seawall, jacked-up stilt houses).
-    - **Vintage Parchment Historical Base (`~62%` runtime)** for `1880–1914` arcs (`L* 51–56`, `Sat 66–84`, vignette `30–35%`, serif cream year stamps).
+    - **Vintage Parchment Historical Base** for `1880s–1940s` historical arcs (`L* 38–56`, `Sat 52–84`, vignette `30–35%`, serif cream year stamps) using the 5-layer Pure-Code recipe in [EDITING_PACING_VFX.md](references/EDITING_PACING_VFX.md) Section 6.
     - **Dual-Unit Rotated Distance/Height Labels** (yellow primary imperial + white metric sub-label: `41 mi / 66 km`, `17.0 ft / 5.2 m`), **golden city-grid bloom**, **spark-trail telegraph projectile**, **barrier-island crowd-dot row (`6,000+`)**, and **exact same recurring tourist** callback on the modern beach.
