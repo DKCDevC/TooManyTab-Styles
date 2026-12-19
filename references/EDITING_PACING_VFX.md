@@ -22,13 +22,15 @@ Measured frame-by-frame from `ref 2` (Hit) vs. `ref 1` (Flop) using MAD cut dete
 
 1. **Controlled Radial Motion-Blur Whip-Zooms:**
    - `ref 2` fires **19 motion-blur bursts** (`0.3–1.1 s` each) where Laplacian sharpness drops from median `1014.6` down to **`95–260`** (strong sense of speed while terrain landmarks remain readable).
+   - **Use true radial zoom blur (sharp center + streaked edges)** rather than flat global CSS `filter: blur()`. Keep opening momentum high (`opening_mad_f0_f5 ≥ 5.5`, target `≥ 9.0`) and `flow_moving_pct ≥ 48%`.
    - `ref 1` over-blurs down to sharpness **`6.3–15.9`**, creating disorienting smears. Keep minimum sharpness **`≥ 90`**.
 2. **VHS Rewind Time-Jump Overlay (`ref 2: 10.9–11.8 s`):**
    - Thin horizontal white tracking lines + `1–3 px` horizontal scanline displacement jitter + mild desaturation.
    - **Z-order rule:** Always composite burned-in captions **ABOVE** the VHS distortion layer so text stays razor-sharp.
-3. **Luminous Map Polygons & Flag Masks:**
-   - Country flags masked cleanly to vector borders with a **`2–3 px` crisp white outer stroke**.
-   - Focal fills (lakes, rivers, ore veins, zones) use saturated core fill + **`8–12 px` feathered luminous outer bloom** animated via smooth polygon morphing.
+3. **Luminous Map Polygons, 3D Miniatures & Vector Flag Masks:**
+   - Reveal featured countries/states at **`0.50 s`** with **real vector-clipped flag masks** (single stretched flag, never tiled duplicates or overlapping HTML pills) + **`2–3 px` crisp white outer stroke** + soft drop shadow.
+   - Use **seamless full-bleed map layers** (WebGL MapLibre GL JS 3D or clean opacity-faded tile pyramids) — **NEVER** use radial-gradient masked JPEG tiles that create blurry outer frames.
+   - Anchor **3D isometric miniatures** (dams, red-roofed village houses, schools, ferries, planes) with `315°` shadows onto key coordinates, and offset alert banners (`BORDER CLOSED`, `CHECKPOINT`) cleanly *above* borders so they never hide featured enclaves.
 4. **Atmospheric & Weather Wipes:**
    - Directional motion-blurred semi-transparent cloud/storm sweep (`ref 2: 33.5–35.0 s`).
    - Procedural frost/snow desaturation alpha wipe (`72–74 s`) + feathered white mist/spray puffs at water impact points (`73.3 s`).

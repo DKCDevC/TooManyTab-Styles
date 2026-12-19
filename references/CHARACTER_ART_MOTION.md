@@ -43,6 +43,11 @@ Measured frame-to-frame activity during locked-camera cutaways in `ref 2`:
 ---
 
 ## 4. Rules (Character Art & Motion)
-- **ALWAYS** keep characters and environments `≥ 90%` frame-active even when the camera is locked.
+- **Detail & Layering Standard (`Canny edge density ≥ 2.5%` on 2D cutaways):**
+  - **NEVER** use crude primitive shapes (single-triangle trees, flat single-oval clouds, bare rectangle+circle cars, or floating ungrounded landmarks).
+  - Always build **≥ 3 depth planes**: multi-puff translucent clouds + flying distant birds, misty multi-layer mountain silhouettes, textured perspective ground planes (cracked salt crust, cobble/gravel horizontal bands, speckled warm sand with pebbles/grass tufts), and grounded props with soft `315°` shadows.
+  - Always include **at least 1 active companion animal or secondary dynamic prop** per cutaway (donkey, wagging dog, idling cars with rising exhaust, jumping fish, bobbing seagull).
+  - For blue-water **Act 3 endings**, frame a **warm sunlit sand or wooden dock foreground (`25–35%` bottom)** so `Ending b*` stays warm (`≥ +2.0`) and captions sit over clean calm texture.
+- **ALWAYS** keep characters and environments `≥ 90%` frame-active (`MAD ≥ 1.0`, `≥ 80%` frames with `MAD > 0.5`) even when the camera is locked.
 - **ALWAYS** express big emotional shifts via sclera size (shock) and flat horizontal half-lids (resignation), plus Act 3 visual aging/evolution.
 - **NEVER** use heavy black cartoon ink outlines or freeze a 2D character like a static PNG cutout.

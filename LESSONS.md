@@ -31,3 +31,29 @@
   - **ALWAYS (Color Science):** Use a complementary neutral-warm ground vs. saturated focal accent (`a* -2 to +2`, `b* +8 to +18`) and script intentional temporal color shifts across acts (e.g., dip `L*` & peak saturation at Twist 2 climax, cool `b*` for crisis/winter, lift `L* 68–75` for the bright ending).
   - **ALWAYS (Editing & VFX):** Enter 2D cutaways via `7–10` frame (`0.23–0.33 s`) crossfades and exit via single-frame **hard cuts**; use `15–20` controlled radial-blur whip-zooms (`0.3–1.1 s`, never over-blurred below Laplacian sharpness `~90`); composite captions *above* VHS rewind scanline/jitter VFX; pair `2–3 px` crisp white country borders with `8–12 px` feathered focal bloom, weather wipes, and liquid-fill/diegetic counters.
   - **NEVER:** Crush shadows (`> 2%`), apply heavy tunnel vignettes (`> 25%`), let the frame drift into a dark analogous green/brown swamp (`L* < 45`, `a* < -5`), or over-blur whip-zooms into unreadable smears (`sharpness < 30`).
+
+
+### Rule #6 — Forensic V2 Production & Quality Gates (2026-12-19)
+- **Trigger / Context:** Frame-by-frame forensic comparison of `point_roberts_toomanytabs_final.mp4` vs. viral reference `This Giant Lake Did Not Exist 60 Years ago.mp4` (`H:\Video\analysis.md`).
+- **Rule:**
+  - **ALWAYS (Detail & Richness):** Maintain `Canny edge density ≥ 5.0%` on map segments and `≥ 2.5%` on 2D cutaways. NEVER use crude primitive shapes (single-triangle trees, flat oval clouds, bare rectangle cars, floating structures); always layer textured ground planes, multi-layer distant mountains, companion animals/foreground props, and 3D isometric map miniatures with `315°` drop shadows.
+  - **ALWAYS (Geopolitical Flag Masks & Seamless Maps):** Reveal featured countries/states at `0.50 s` using real vector-clipped flag masks with `2–3 px` white outer strokes — NEVER rely on overlapping floating HTML pill boxes or radial-gradient masked JPEG tiles that create blurry outer edges.
+  - **ALWAYS (Real Motion & Optical Flow):** Verify actual rendered `flow_moving_pct ≥ 48%`, `opening_mad_f0_f5 ≥ 9.0`, and active cutaway micro-motion (`MAD ≥ 1.0`) before final render.
+  - **ALWAYS (CIELAB & Color Arc Gates):** Keep global `CIELAB a*` between `-2.5` and `+2.5` (NEVER `< -5` green cast), peak Twist 2 saturation `≥ 95`, and balance blue-water Ending cutaways with a warm sunlit sand/dock foreground (`25–35%` bottom) so Ending `b* ≥ +2.0`.
+  - **ALWAYS (Natural Audio & Tight Pacing):** Keep inter-sentence pauses tight (`0.12–0.24 s`, `≤ 10` pauses `≥ 0.25 s`, reserving `0.65–0.75 s` strictly for the final callback beat), maintain `LRA = 2.5–3.5 LU`, land the opening stereo whoosh by `0.20 s`, and preserve `Air 6–16 kHz` presence (`≥ -34 dBFS` mono, `≥ -54 dBFS` stereo).
+  - **ALWAYS (Captions):** Render captions at `38–40 px` CSS (`21–24 px` actual cap height) with 360° dual-layer soft drop shadow, and NEVER run bright vertical road dashes behind the `Y = 70–74%` caption band.
+  - **ALWAYS (Automated Hard QA Gate Table — MUST PASS before presenting Step 6 / Step 7):**
+
+| Gate Metric | Step Checked | Hard Pass Threshold | Auto-Block / Fix Trigger |
+| :--- | :---: | :---: | :--- |
+| **Canny Edge Density (Map / Cutaway)** | Step 6 | Map `≥ 5.0%` · Cutaway `≥ 2.5%` | `< 3.5%` map or `< 1.5%` cutaway (add terrain relief, textures, miniatures, props) |
+| **Optical Flow Moving %** | Step 5 & 7 | **`48–75%`** moving (`flow_mean ≥ 1.5 px`) | `< 45%` (increase glide velocity / eliminate dead static map holds) |
+| **Opening Motion (`f0 -> f5 MAD`)** | Step 6 & 7 | **`≥ 5.5`** (target `≥ 9.0` whip-zoom) | `< 4.0` (steepen `0.00–1.5 s` zoom curve) |
+| **Cutaway Micro-Motion (`MAD`)** | Step 5 & 7 | **`≥ 1.0`** (`≥ 80%` active frames) | `< 0.5` (add companion animal, water waves, clouds, exhaust/birds, lip-sync) |
+| **Global `CIELAB a*` (Green Cast)** | Step 4, 6, 7 | **`-2.5` to `+2.5`** | `< -4.0` (warm land LUT to remove green/teal cast) |
+| **Twist 2 Peak Saturation** | Step 6 & 7 | **`≥ 95 / 255`** | `< 80` (remove muddy grey storm wash; use crisp crimson + soft atmospheric mist) |
+| **Ending `CIELAB b*` (`80–95 s`)** | Step 4, 6, 7 | **`≥ +2.0`** (warm balanced payoff) | `< 0.0` (add warm sunlit sand/dock foreground occupying `25–35%` bottom) |
+| **Audio Loudness / True Peak / LRA** | Step 3 & 7 | `-14.0 ± 0.5 LUFS` · `-1.5 to -1.0 dBTP` · **`2.5–3.5 LU`** | `LRA < 2.2 LU` (relax `loudnorm` LRA target to `4`) |
+| **Air Sparkle (`6–16 kHz` Mono / Stereo)** | Step 3 & 7 | Mono `≥ -34.5 dBFS` · Stereo `≥ -54.0 dBFS` | Mono `< -35.5` or Stereo `< -56.0` (add voice air EQ + stereo shaker/foley) |
+| **Pauses `≥ 250 ms` & First Stereo SFX** | Step 3 & 7 | Inter-sentence `0.12–0.24 s` (`≤ 10` pauses `≥ 250 ms`) · First SFX `≤ 0.25 s` | `> 15` pauses or SFX `> 0.35 s` |
+| **Caption Cap Height & Contrast** | Step 4 & 6 | `21–24 px` actual cap height (`38–40 px` CSS), `Y = 70–73.5%`, 360° shadow | `< 20 px` or bright lines crossing caption band |

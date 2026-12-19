@@ -40,5 +40,5 @@ Instead of a static flat grade, `ref 2` shifts color temperature and lightness t
 
 ## 4. Rules (Color Grading & Science)
 - **ALWAYS** build a complementary figure-ground split (~70–80% bright/warm neutral terrain vs. 10–20% saturated focal accent).
-- **ALWAYS** script at least 2–3 intentional temporal color shifts (e.g., dip `L*` & raise saturation at Twist 2 climax; shift `b*` cool for crisis/winter; lift `L*` to `68–75` for the bright ending).
-- **NEVER** allow a muddy dark-green/brown cast (`L* < 45` or `a* < -5`) across the Short.
+- **ALWAYS** script at least 2–3 intentional temporal color shifts: keep global **`a*` in `-2.5 to +2.5`** (apply warm land LUT for green forest/PNW maps), hold Twist 2 peak saturation **`≥ 95`** (use crisp crimson + soft atmospheric mist, never muddy grey storm wash), and balance blue-water endings with a warm sunlit sand/dock foreground (`25–35%` bottom) so **`Ending b* ≥ +2.0`**.
+- **NEVER** allow a muddy dark-green/brown cast (`L* < 45` or `a* < -4.0`), a washed-out Twist 2 (`sat < 80`), or an icy cold blue ending (`b* < 0`).

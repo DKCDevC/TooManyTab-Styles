@@ -9,12 +9,12 @@ Locked production architecture for rendering `1080×1920 @ 30 fps` TooManyTabs S
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
 | **Video Engine** | **Remotion** (React + TypeScript) | Deterministic `1080×1920`, `30 fps`, `2,400–2,850` frames (`80–95 s`) |
-| **3D Relief Map** | **MapLibre GL JS** (free satellite + DEM tiles) or **Mapbox GL** | Per-frame camera keyframes (`center`, `zoom`, `pitch`, `bearing`), glowing white country masks (`2–3 px`), animated GeoJSON focal fills (`8–12 px` bloom) |
+| **3D Relief Map** | **MapLibre GL JS** (WebGL 3D satellite + DEM tiles) or seamless opacity-faded multi-tier relief pyramids | Per-frame camera keyframes (`center`, `zoom`, `pitch`, `bearing`), real **vector-clipped flag masks** (`2–3 px` white stroke), `8–12 px` bloom, 3D isometric miniatures; **no radial-gradient blurry tile edges** |
 | **2D Cutaways & Rigs** | Modular **React + SVG** components | Pill-bodied characters (`idleBob`, `blink`, `mouthOpen`, `eyeState`, `ageVariant`), sky gradients, rolling props, subtle `10%` corner vignette |
 | **Motion & VFX** | React + CSS/SVG filters | Radial-blur whip-zoom overlay (`0.3–1.1 s`), VHS scanline + `1–3 px` jitter, weather/frost wipes, rolling counters, liquid-fill numerals |
 | **Captions** | `<DocumentaryCaptions />` driven by `word_timings.json` | `23 px` cap height (`~36 px` font-size), white `#FFF`, soft shadow, `Y = 71.9%`, *italic* flag for character dialogue, z-index above VFX |
 | **Voice & Timing** | **Edge-TTS** (`edge_tts`) + **Faster-Whisper** alignment | Narrator (`en-US-AndrewNeural` `+10%`) + Character (`en-US-ChristopherNeural`), `-58 dB` trim -> `voice.wav` + `word_timings.json` |
-| **Audio Master** | **FFmpeg** | Mix mono voice (`-18.6 dBFS`) + stereo music (`-20 to -15 dB` under voice) + stereo SFX (`2.5–3.5 / 10 s`) -> `loudnorm=I=-14:TP=-1.2:LRA=3` |
+| **Audio Master** | **FFmpeg** + Real Documentary Music / Foley Pack | Mix mono voice (`-18.6 dBFS` + Air EQ) + real stereo music (`-20 to -15 dB` under voice) + real stereo foley/SFX (`2.5–3.5 / 10 s`, first whoosh `≤ 0.25 s`) -> `loudnorm=I=-14:TP=-1.2:LRA=4` |
 
 ---
 
@@ -55,5 +55,5 @@ Every Short stores a single source-of-truth `timeline.json` feeding Remotion:
 - **Step 3 (`voice`):** `generate_voice.py` -> `audio/voice.wav`, `audio/voice.mp3`, `audio/word_timings.json`.
 - **Step 4 (`look`):** Palette JSON + SVG character states (`act1`, `act2`, `act3`) + static lookboard PNGs.
 - **Step 5 (`greybox`):** `timeline.json` + fast Remotion draft render (`720p` or low-bitrate preview) with approved voice.
-- **Step 6 (`test frames`):** `npx remotion still` at key timestamps (`0.00 s`, `0.50 s`, Cutaways #1–#3, Twist 2, rolling counter) -> verify `CIELAB L* 55–68` and caption safe zone.
-- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render + FFmpeg `-14.0 LUFS` audio master mux -> final `.mp4` + automated QA check.
+- **Step 6 (`test frames`):** `npx remotion still` at key timestamps (`0.00 s`, `0.50 s`, Cutaways #1–#3, Twist 2, rolling counter) -> **automated OpenCV Hard QA Gate** (`Canny edge ≥ 5.0%` map / `≥ 2.5%` cutaway, `a* -2.5..+2.5`, Twist 2 `sat ≥ 95`, Ending `b* ≥ +2.0`, caption cap `21–24 px`).
+- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render (`CRF 21–22` H.264 or AV1 for lean size, Rec. 709) + FFmpeg `-14.0 LUFS` (`LRA 2.5–3.5 LU`) audio master mux -> final `.mp4` + automated QA check against [LESSONS.md](../LESSONS.md) Rule #6 table.
