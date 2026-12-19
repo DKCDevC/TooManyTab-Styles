@@ -56,4 +56,16 @@ Every Short stores a single source-of-truth `timeline.json` feeding Remotion:
 - **Step 4 (`look`):** Palette JSON + SVG character states (`act1`, `act2`, `act3`) + static lookboard PNGs.
 - **Step 5 (`greybox`):** `timeline.json` + fast Remotion draft render (`720p` or low-bitrate preview) with approved voice.
 - **Step 6 (`test frames`):** `npx remotion still` at key timestamps (`0.00 s`, `0.50 s`, Cutaways #1–#3, Twist 2, rolling counter) -> **automated OpenCV Hard QA Gate** (`Canny edge ≥ 5.0%` map / `≥ 2.5%` cutaway, `a* -2.5..+2.5`, Twist 2 `sat ≥ 95`, Ending `b* ≥ +2.0`, caption cap `21–24 px`).
-- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render (`CRF 21–22` H.264 or AV1 for lean size, Rec. 709) + FFmpeg `-14.0 LUFS` (`LRA 2.5–3.5 LU`) audio master mux -> final `.mp4` + automated QA check against [LESSONS.md](../LESSONS.md) Rule #6 table.
+- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render (`CRF 22` H.264 or AV1 for lean size, Rec. 709) + FFmpeg 2-pass linear `-14.0 LUFS` (`LRA 2.5–3.5 LU`) audio master mux -> final `.mp4` + automated QA check against [LESSONS.md](../LESSONS.md) Rules #6–#7.
+
+---
+
+## 4. Pure-Code V3 Patterns (No `image-generator`)
+
+- **Non-tiling Territory Flag Masks:** Set `patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1"` on SVG `<pattern>` flags so each country/state shows exactly one stretched flag silhouette.
+- **Seamless Multi-Tier Map Crossfade:** Delay `macroOpacity` / `detailOpacity` ramp-in until the higher-LOD plate fully covers the `1080×1920` viewport (e.g., `z8` starting at `zoom 8.2`, `z11` starting at `zoom 9.8`) so zero rectangular edges ever appear.
+- **Optical Radial Zoom Blur (CSS/Remotion):** Stack the razor-sharp center map plane beneath 2 slightly scaled outer shells using `WebkitMaskImage: radial-gradient(circle at 50% 48%, transparent 24%, black 82%)` + `filter: blur(3.2px)` driven by camera `blur` velocity.
+- **Crisis Zone Overlay:** Use an axis-aligned `<linearGradient>` clipped cleanly to the border coordinate (`stroke="none"`) instead of stroking a rough background polygon across inland cities.
+- **Procedural SVG Cutaway Textures:** Lift 2D cutaway `Canny edge` to `4.0–5.5%` using `<pattern>` chain-link fences, perspective cobblestone masonry, and organic `240×160` irregular pebble/sand scatter (never uniform horizontal grid lines inside repeating sand tiles).
+- **Liquid-Fill Rolling Counters:** Clip an animated SVG wave `<path>` inside rolling display numerals (`25 mi`, `-80%`, `19 mo`) for kinetic data beats.
+- **Lean H.264 Export:** Use `--crf=22 --color-space=bt709` (`~55–60 MB` for `85 s` vs. `~97 MB` at `CRF 20`).

@@ -57,3 +57,17 @@
 | **Air Sparkle (`6–16 kHz` Mono / Stereo)** | Step 3 & 7 | Mono `≥ -34.5 dBFS` · Stereo `≥ -54.0 dBFS` | Mono `< -35.5` or Stereo `< -56.0` (add voice air EQ + stereo shaker/foley) |
 | **Pauses `≥ 250 ms` & First Stereo SFX** | Step 3 & 7 | Inter-sentence `0.12–0.24 s` (`≤ 10` pauses `≥ 250 ms`) · First SFX `≤ 0.25 s` | `> 15` pauses or SFX `> 0.35 s` |
 | **Caption Cap Height & Contrast** | Step 4 & 6 | `21–24 px` actual cap height (`38–40 px` CSS), `Y = 70–73.5%`, 360° shadow | `< 20 px` or bright lines crossing caption band |
+
+### Rule #7 — Pure-Code V3 Recipes (No `image-generator` Required) (2026-12-19)
+- **Trigger / Context:** Verified in `point_roberts_toomanytabs_v3.mp4` (`56.87 MB`, `-14.0 LUFS`, `LRA 3.1 LU`, `7` pauses `≥ 250 ms`, Map `Edge 7.32%`, Cutaway #1/#2 `Edge 5.37% / 4.26%`, Twist 2 `sat 108.26`, Ending `b* +3.56`).
+- **Rule:** When producing 100% deterministically in code without AI image generation:
+  - **ALWAYS (Tight TTS Pacing):** Strip dead internal TTS breaths on narrator clips with FFmpeg `silenceremove=stop_periods=-1:stop_duration=0.14:stop_threshold=-38dB:detection=rms` (reserving the single `0.65–0.75 s` comedic beat before the final callback line) to keep `pauses ≥ 250 ms` at `≤ 10` (target `7`).
+  - **ALWAYS (2-Pass Linear Loudnorm + Act Dynamics):** Shape narrator energy slightly across acts (`+0.75 dB` hook/crisis, `-0.7 dB` calm setup, `-1.4 dB` cutaways with `150 ms` smoothing), soft-clip peaks gently (`0.78 * tanh(mix/0.78)`), and run **2-pass linear** `loudnorm=I=-14:TP=-1.2:LRA=5:linear=true` so final `LRA` lands cleanly in `2.5–3.5 LU`.
+  - **ALWAYS (Procedural SVG Cutaway Detail):** Author repeating `<pattern>` textures (chain-link fence, perspective masonry/cobblestone road, organic `240×160` pebble/sand scatter with NO uniform horizontal grid lines), multi-tier trees, distant sailboats/mountains, and foreground props (pier pilings, cones, mailboxes, companion animals) to lift Cutaway `Canny edge` to `4.0–5.5%`.
+  - **ALWAYS (Seamless Optical Map & VFX):**
+    - Use `patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1"` for territory flag masks so flags never tile inside a country/state.
+    - Crossfade higher-LOD map plates (`macroOpacity` / `detailOpacity`) ONLY after the plate fully covers the viewport (`zoom >= 8.2` / `zoom >= 9.8`) so zero rectangular plate edges appear.
+    - Render optical **Radial Zoom Blur** with a sharp center map plane plus 2 outer scaled radial-masked blurred shells (`blur(3.2px)`) during whip-zooms.
+    - Tint Twist 2 crisis territory with a clean axis-aligned `<linearGradient>` locked to the border (`stroke="none"` — no stray diagonal border strokes).
+    - Animate rolling counters with SVG **liquid-fill wave** masks inside numerals.
+  - **ALWAYS (Lean Export):** Render final Remotion H.264 video at **`--crf=22`** (`~55 MB` for `85 s` @ `1080×1920`, ~40% smaller than `CRF 20` with visually identical sharpness).

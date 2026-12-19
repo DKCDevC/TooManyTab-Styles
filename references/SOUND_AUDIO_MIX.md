@@ -40,14 +40,23 @@ Measured from `ref 2` (Hit) vs. `ref 1` (Flop) using EBU R128 `loudnorm`, stereo
   - Map whip-zooms: Stereo whooshes (`-18 to -12 dBFS`).
   - Cutaway dissolves & hard cuts: Subtle pop/swoosh or diegetic hit (water splash, rumble, brake screech, crowd/wind).
   - Rolling counters & red `!` alert badges: Crisp soft ticks/blips.
-- **FFmpeg Mastering Command (Pipeline 1):**
-  ```powershell
-  ffmpeg -y -i mixed_master.wav -af "loudnorm=I=-14:TP=-1.2:LRA=4:print_format=summary" -c:a aac -b:a 192k -ar 44100 final_audio.m4a
-  ```
+- **FFmpeg Mastering Command (2-Pass Linear, Pipeline 1 V3):**
+  1. **Tighten dead TTS pauses on individual narrator clips** (keeps `pauses ≥ 250 ms ≤ 10`, matching Ref's `7`):
+     ```powershell
+     ffmpeg -y -i clip_raw.wav -af "silenceremove=stop_periods=-1:stop_duration=0.14:stop_threshold=-38dB:detection=rms" clip_tight.wav
+     ```
+  2. **Preserve natural `LRA 2.5–3.5 LU`:** Apply subtle act-level vocal dynamics (`+0.75 dB` hook/crisis, `-0.7 dB` calm setup, `-1.4 dB` cutaways with `150 ms` smoothing), soft-clip transients gently (`0.78 * tanh(mix/0.78)`), then run **2-pass linear `loudnorm`**:
+     ```powershell
+     # Pass 1: measure
+     ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.2:LRA=5:print_format=json" -f null -
+     # Pass 2: apply exact measured values with linear=true
+     ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.2:LRA=5:measured_I=<I>:measured_LRA=<LRA>:measured_TP=<TP>:measured_thresh=<TH>:offset=<OFF>:linear=true:print_format=summary" -c:a aac -b:a 192k -ar 44100 final_audio.m4a
+     ```
 
 ---
 
 ## 4. Rules (Sound & Audio Mix)
-- **ALWAYS** keep voice mono-centered and stereo SFX/music wide around it, mastered to `-14.0 LUFS` and `-1.5 to -1.0 dBTP`.
-- **ALWAYS** land the first loud SFX whoosh by `0.35 s` and hold a `0.65–0.75 s` comedic beat before the final callback line.
+- **ALWAYS** keep voice mono-centered and stereo SFX/music wide around it, mastered to `-14.0 LUFS` and `-1.5 to -1.0 dBTP` via 2-pass linear `loudnorm`.
+- **ALWAYS** strip dead internal TTS pauses (`silenceremove`) while preserving the `0.65–0.75 s` comedic beat before the final callback line.
+- **ALWAYS** land the first loud SFX whoosh by `0.35 s`.
 - **NEVER** let narration drop below `170 WPM` or bury voice under music louder than `-14 dB` relative to speech.
