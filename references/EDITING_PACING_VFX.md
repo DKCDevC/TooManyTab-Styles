@@ -66,3 +66,17 @@ Measured from `Why Half of Japan Runs on Different Electricity.mp4` (`H:\Video\j
    - Darken the entire map to **`L* 14.0`**, trace the focal region (`Tokyo/Kanto`) in glowing gold, and pack **`~26` crisp white human silhouettes** inside the outline under the hero number (`40 million+`).
 6. **Mode B Static Split-Map Allowance:**
    - When two glowing territories/grids face off with moving lightning arcs, waves, or pulses, **`flow_moving_pct`** may sit as low as **`27–30%`** (`Ref #2: 28.7%`) — crisp static framing (`Laplacian sharpness median 2143.5`) maximizes glowing-line readability.
+
+---
+
+## 5. Ref #3 (Houston Port City) Signature Pure-Code Elements
+
+Verified across all **3,041 frames** (`H:\Video\port_city_ref_analysis.md`):
+
+1. **Crisp `2–4 px` Dark Vector Outlines (`#231f20`):** All 2D cutaway characters, ships, houses, stilt pilings, cotton bales, umbrellas, and on-map miniatures use clean dark espresso outlines + soft drop shadows for sticker-like separation over textured satellite & parchment maps (`Laplacian median 1133.5`).
+2. **Dual Symmetrical Engineering Cross-Sections:**
+   - *Storm Surge (`48.2–54.1 s`, `L* 26–34`):* dark angled rain, rising storm water crossing dashed `10.5 ft / 3.2 m` ruler.
+   - *Seawall Rebuild (`59.9–68.1 s`, `L* 62.1`):* **same exact soil-strata cross-section** (3–4 curved earth bands + random pebble dots) flipped to sunny blue sky with concrete seawall (`17.0 ft / 5.2 m`), riprap boulders, jacked-up stilt houses, and sand-pumping pipes.
+3. **Dual-Unit Rotated Route & Elevation Labels:** Yellow bold imperial primary + smaller white metric line (`41 mi / 66 km`, `80 mi / 130 km`, `50 mi / 80 km`, `21 ft / 6.4 m`) aligned parallel to white distance strokes.
+4. **Golden Urban-Grid Bloom & Spark Telegraph:** Radiating gold road network under skyscraper clusters (`t_05.00s`), plus a motion-trailed yellow spark flying from Washington (President Wilson pressing red button) to Houston (cannon smoke puff at `t_88.00s`).
+5. **Barrier-Island Casualty Row (`6,000+`):** `~20` white/red torso person icons lined tightly along the island shore (`t_56.00s`) + **4 crisp hard cuts** (`16.53, 43.93, 54.13, 68.10 s`) framing every historical/cutaway chapter.

@@ -231,3 +231,31 @@ Added `2026-12-20` (`H:\Video\japan_ref_analysis.md`) to separate **universal vi
 | `73.8–82.9 s` | `9%` | **Twist 2 Crisis** | Dark Glow Peak (`28` / `211`) | March 2011 earthquake & tsunami cut 1/3 of East's power; rapid electrical SFX bursts (`~1.5 hit/s`) |
 | `82.9–88.3 s` | `5%` | **Spotlight Crowd** | Dark Spotlight (`14–22` / `141–207`) | Map darkened (`L* 14`), Tokyo region gold-outlined + **`~26` crisp white person silhouettes** for `40 million+` (`85 s`) |
 | `88.3–97.6 s` | `9%` | **Callback Ending** | Dark Glow (`29–31` / `194–212`) | `2021` doubled to `2.1 GW`; **exact same `50`/`60` pill workers return on the map** (`95 s`) for the final callback line |
+
+---
+
+## 7. Ref #3 (Viral) — `Why America's Biggest Port City is Not Near the Sea.mp4`
+
+Added `2026-12-20` (`H:\Video\port_city_ref_analysis.md`) — **full 3,041-frame scan (`f0..f3040`, zero skipped frames)**.
+- **Specs:** `101.45 s` (`3,041` frames @ `30.00 fps`), `1080×1920` (`9:16`), `AV1 Main` + `AAC-LC 44.1 kHz` stereo (`128 kbps`), `17.41 MB` (`1,440 kbps`).
+- **Script (`faster-whisper base.en`):** **`298` words**, **`176.2 WPM`**, `31` segments (`9.6` words/seg), first word `"Why"` at **`0.00 s`**, last word `"beach."` at `100.50–100.66 s`.
+
+### 7.1 3-Ref Universal Matrix
+
+| Metric | Ref #1 (*Giant Lake*) | Ref #2 (*Japan*) | **Ref #3 (*Houston*)** | Locked 3-Ref Law |
+| :--- | ---: | ---: | ---: | :--- |
+| **Duration** | `91.18 s` | `97.62 s` | **`101.45 s`** | **`85–102 s`** |
+| **Words / WPM** | `~283` · `186.2` | `292` · `179.5` | **`298` · `176.2`** | **`175–190 WPM`, `280–300` words** |
+| **Loudness (LUFS)** | `-14.03` | `-14.08` | **`-14.07`** | **`-14.05 ± 0.05 LUFS`** |
+| **LRA / Clip Samples** | `2.70` / `0` | `2.40` / `0` | **`2.50` / `0`** | **`2.4–2.8 LU`, `0` clip** |
+| **Pauses `≥ 250 ms`** | `8` (max `0.40 s`) | `21` (max `0.55 s`) | **`6` (max `0.33 s`)** | **`6–21` short breaths** |
+| **`F0` mean / std (`st`)** | `144.0 / 38.4` (`10.81`) | `145.3 / 39.0` (`11.39`) | **`143.1 / 50.6` (`12.65`)** | **`~144 / 38–51 Hz`** |
+| **Cutaway #1 `F0` spike** | `152.5 / 57.8` | `170.1 / 54.8` | **`194.8 / 68.1` (`14.95`)** | **3/3 refs jump `+15..+45 Hz`** |
+| **Bandpass Air (`6–16 kHz`)** | `-32.80 / -52.15` | `-33.40 / -54.89` | **`-32.13 / -52.62 dBFS`** | Reference only (Rule #9) |
+| **Side SFX / 10 s (first s)** | `2.74` (`0.26 s`) | `5.22` (`0.50 s`) | **`5.82` (`0.37 s`)** | Up to `5.8 / 10 s` on action/crisis |
+| **Opening `f0→f5 MAD`** | `11.98` | `14.11` | **`15.85`** | **`≥ 12.0` (`12–16`)** |
+| **Optical Flow Moving %** | `53.6%` | `28.7%` | **`54.3%`** (`flow ≥ 0.25`) | **`48–55%`** for pan/zoom stories |
+| **`CIELAB L*` / `a*` / `b*`** | `59.3 / +0.2 / +12.1` | `34.9 / -1.8 / -3.7` | **`47.0 / -2.71 / +8.29`** | Mode C Parchment Hybrid |
+| **Vignette / Crush %** | `13.3% / 0.09%` | `38.5% / 1.29%` | **`33.9% / 0.064%`** | **`crush < 0.1%`** |
+| **Canny Edge % / Sharpness** | `7.55% / 165.3` | `5.99% / 2143.5` | **`6.52% / 1133.5`** | **`6.0–7.6%` edges** |
+| **Hard Cuts** | `2` | `2` | **`4`** (`16.53, 43.93, 54.13, 68.10 s`) | Crisp cutaway transitions |

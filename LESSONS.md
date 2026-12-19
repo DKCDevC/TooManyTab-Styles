@@ -111,3 +111,17 @@
     2. **Cross-Continent Whip-Pan** (motion-blurred global swipe connecting origin & destination).
     3. **Same-Set Era Morph Cutaway** (`7.5–8.5 s` dual-character cutaways are permitted ONLY when visuals actively transform every `~3.5 s`, e.g., `1939 → 1945` cracked walls, boarded windows, swinging bulb).
     4. **Spotlight Crowd-Dot Infographic** (darken entire map to `L* ~14`, gold-outline target region, fill with `~26` crisp white person silhouettes under big population stat).
+
+### Rule #12 — 3-Ref Invariants, Crisp Ink Outlines & Dual Cross-Section Blueprint (Ref #3 Houston Port City, 2026-12-20)
+- **Trigger / Context:** Full 3,041-frame forensic analysis of Ref #3 (`H:\Video\Why America's Biggest Port City is Not Near the Sea.mp4`, `101.45 s`, `298` words, `H:\Video\port_city_ref_analysis.md`) locked the true 3-ref viral invariants and revealed crisp sticker-like vector outlines & dual geological cross-section cutaways.
+- **Rule:**
+  - **ALWAYS (3-Ref Super-Invariants):**
+    - Loudness **`-14.05 ± 0.05 LUFS`** (`-14.03` / `-14.08` / `-14.07 LUFS`), **`LRA 2.4–2.8 LU`**, **`0` clip**, first word + caption at **`0.00 s`**, runtime **`85–102 s`**, **`175–190 WPM`** (`280–300` words).
+    - Opening `f0→f5 MAD ≥ 12.0` (`11.98` / `14.11` / **`15.85`**) with sustained zoom blur across `0.00–1.50 s`, `Canny edge 6.0–7.6%` (`7.55%` / `5.99%` / `6.52%`), shadow crush **`< 0.1%`** (`0.064%` in Ref #3).
+    - **Expressive Cutaway #1 spike (3/3 refs confirmed):** jump pitch mean `+15..+45 Hz` vs. Map narrator (`Ref #1: 152.5 Hz`, `Ref #2: 170.1 Hz`, **`Ref #3: 194.8 / 68.1 Hz, 14.95 st`**).
+    - **Tight Pacing Option:** `6` pauses `≥ 250 ms` (max `0.33 s`) in Ref #3; stereo SFX can surge to **`5.82 / 10 s`** (`Side − Mid -16.55 dB` during crisis map, `-19.86 dB` during storm rain — still NO synthetic white-noise hiss per Rule #9!).
+  - **ALWAYS (Ref #3 Signature Pure-Code Visual Toolkit):**
+    - **Crisp `2–4 px` Dark Vector Outlines (`#231f20`)** on 2D cutaway characters, ships, houses, props, and on-map miniatures so they pop like stickers over satellite & parchment maps (`Laplacian median 1133.5`).
+    - **Dual Symmetrical Engineering Cross-Sections:** reuse the exact same layered soil strata + pebble/riprap SVG cross-section twice — dark storm surge (`L* 26–34`, rain, water ruler) followed by sunlit reconstruction (`L* 62.1`, curved seawall, jacked-up stilt houses).
+    - **Vintage Parchment Historical Base (`~62%` runtime)** for `1880–1914` arcs (`L* 51–56`, `Sat 66–84`, vignette `30–35%`, serif cream year stamps).
+    - **Dual-Unit Rotated Distance/Height Labels** (yellow primary imperial + white metric sub-label: `41 mi / 66 km`, `17.0 ft / 5.2 m`), **golden city-grid bloom**, **spark-trail telegraph projectile**, **barrier-island crowd-dot row (`6,000+`)**, and **exact same recurring tourist** callback on the modern beach.

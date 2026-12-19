@@ -119,3 +119,21 @@ Measured across both viral references (`H:\Video\japan_ref_analysis.md`) — sep
   1. **Cutaway #1 Pitch Jump:** Sharp lift in mean & spread vs. Map narrator (`Ref #1: 152.5 / 57.8 Hz`, `Ref #2: 170.1 / 54.8 Hz` vs. `~141 / 38 Hz`).
   2. **Dark/War Mood Dip:** Lower pitch & darker spectrum on sombre eras (`1945` post-war Diet drops to `135.8 Hz`, `Centroid 1970 Hz`).
   3. **Crisis Stereo Expansion:** Continuous disaster/electrical real-SFX bursts open `Side − Mid` to `-22.70 dB` (`Air Side -51.8 dBFS`) without needing any synthetic hiss.
+
+### 6.2 Ref #3 (*Houston Port City*) Per-Segment Audio Confirmation (`101.45 s`)
+
+- **Global 3-Ref Super-Invariants:** `-14.07 LUFS`, `LRA 2.50 LU`, `0` clip, **`6` pauses `≥ 250 ms` (max `0.33 s`)**, **`59` side SFX (`5.82 / 10 s`, first at `0.37 s`)**, true bandpass Air (`6–16 kHz`) Mono **`-32.13 dBFS`** / Side **`-52.62 dBFS`**.
+
+| Segment | Dur | RMS | Peak | `F0` mean/std (`st`) | Centroid | `Side − Mid` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Hook Map (`0–16.5 s`)** | `16.5 s` | `-16.56` | `-1.31` | `152.7 / 55.3 Hz` (`13.24`) | `2887.5` | `-23.84 dB` |
+| **Vintage Map 1 (`16.5–39.7 s`)** | `23.2 s` | `-16.87` | `-1.09` | `149.4 / 68.4 Hz` (`14.34`) | `2848.2` | `-22.73 dB` |
+| **Cutaway #1 Tycoon (`39.7–43.9 s`)** | `4.2 s` | `-16.88` | **`-0.37`** | **`194.8 / 68.1 Hz` (`14.95`)** | `3139.4` | `-29.03 dB` |
+| **Hurricane Map (`43.9–48.2 s`)** | `4.3 s` | `-17.21` | `-1.37` | `160.9 / 83.5 Hz` (`24.15`) | `2426.9` | `-20.39 dB` |
+| **Cross-Sec Storm (`48.2–54.1 s`)** | `5.9 s` | `-18.05` | `-2.67` | **`131.8 / 44.0 Hz` (`9.61`)** | **`3293.9`** | **`-19.86 dB`** |
+| **Crisis Map (`54.1–59.9 s`)** | `5.8 s` | `-18.70` | `-2.17` | `141.8 / 77.0 Hz` (`18.77`) | `2818.9` | **`-16.55 dB`** |
+| **Cross-Sec Seawall (`59.9–68.1 s`)** | `8.2 s` | `-16.93` | `-1.44` | `140.1 / 34.8 Hz` (`10.93`) | `2899.9` | `-32.43 dB` |
+| **Oil / Channel Map (`68.1–94.6 s`)** | `26.5 s` | `-17.02` | `-1.35` | `145.9 / 56.9 Hz` (`12.31`) | `2544.8` | `-24.23 dB` |
+| **Modern Callback (`94.6–101.4 s`)** | `6.8 s` | `-18.54` | `-1.51` | `146.5 / 72.7 Hz` (`13.94`) | `2856.2` | `-22.42 dB` |
+
+- **3/3 Key Audio Takeaways:** Cutaway #1 expressive spike (`194.8 Hz`), storm/disaster real stereo widening (`-19.86 dB` → **`-16.55 dB`**), then instantly tight & clean during engineering explanation (`-32.43 dB`).
