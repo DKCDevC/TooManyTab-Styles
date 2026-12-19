@@ -11,9 +11,9 @@ Measured from full-resolution 2D cutaway frames and 30 fps frame-diff micro-moti
   - **Head:** Clean circle (`~40–45%` of visible character height) with semicircular side ears.
   - **Arms:** Stubby rounded cylinders ending in simple circular hands that hold 1–2 iconic props (tray, tool, spirit level, rope).
   - **Costume Details:** Simple geometric cultural/occupational patterns (striped tunics, knit hats, aprons, embroidered caps) that read clearly at mobile size.
-- **Line & Shading Style:**
-  - **NO heavy black cartoon ink outlines.**
-  - Clean flat or soft-gradient vector fills with subtle **`1–2 px` tonal darker strokes** on clothing seams/details.
+- **Line & Shading Style (Choose by Visual Mode):**
+  - **Clean Soft Vector (Ref #1 *Giant Lake* default):** Clean flat or soft-gradient fills with subtle **`1–2 px` tonal darker strokes** on clothing seams/details.
+  - **Crisp Sticker Ink Outline (Optional — Ref #3 *Houston*):** Crisp **`2–4 px` dark espresso/charcoal vector outlines (`#231f20`)** when characters/ships/houses need maximum sticker-like separation over textured satellite or vintage parchment maps (`Laplacian median 1133.5`).
   - Top-left (`~315°`) soft specular highlights + soft Gaussian drop shadows cast slightly down-right.
 
 ---

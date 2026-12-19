@@ -1,5 +1,7 @@
 # Vertical Shorts Style Analysis — Hits vs. Flops
 
+> **Naming Clarification (Multi-Ref Update):** In §§1–5 below (original benchmark), `ref 1` = **FLOP (US Dollar)** and `ref 2` = **HIT (Giant Lake)**. In §§6–7 and `LESSONS.md` Rules #11–#12, the **3 Viral Refs** are numbered chronologically: **Ref #1 (*Giant Lake*)**, **Ref #2 (*Japan Electricity*)**, and **Ref #3 (*Houston Port City*)**.
+
 **References analyzed (30 fps full-frame extraction, scene-change & optical-flow analysis, EBU R128 loudness, stereo SFX/bed separation, word-level Whisper transcription):**
 - **HIT (Viral):** `D:\ref 2.mp4` — 91.13 s (2,734 frames), 1080×1920 (9:16), 30 fps, AV1 + AAC 44.1 kHz stereo
 - **FLOP (Few Views):** `D:\ref 1.mp4` — 87.53 s (2,626 frames), 1080×1920 (9:16), 30 fps, AV1 + AAC 44.1 kHz stereo

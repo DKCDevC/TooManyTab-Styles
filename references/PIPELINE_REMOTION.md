@@ -12,9 +12,9 @@ Locked production architecture for rendering `1080×1920 @ 30 fps` TooManyTabs S
 | **3D Relief Map** | **MapLibre GL JS** (WebGL 3D satellite + DEM tiles) or seamless opacity-faded multi-tier relief pyramids | Per-frame camera keyframes (`center`, `zoom`, `pitch`, `bearing`), real **vector-clipped flag masks** (`2–3 px` white stroke), `8–12 px` bloom, 3D isometric miniatures; **no radial-gradient blurry tile edges** |
 | **2D Cutaways & Rigs** | Modular **React + SVG** components | Pill-bodied characters (`idleBob`, `blink`, `mouthOpen`, `eyeState`, `ageVariant`), sky gradients, rolling props, subtle `10%` corner vignette |
 | **Motion & VFX** | React + CSS/SVG filters | Radial-blur whip-zoom overlay (`0.3–1.1 s`), VHS scanline + `1–3 px` jitter, weather/frost wipes, rolling counters, liquid-fill numerals |
-| **Captions** | `<DocumentaryCaptions />` driven by `word_timings.json` | `23 px` cap height (`~36 px` font-size), white `#FFF`, soft shadow, `Y = 71.9%`, *italic* flag for character dialogue, z-index above VFX |
-| **Voice & Timing** | **Edge-TTS** (`edge_tts`) + **Faster-Whisper** alignment | Narrator (`en-US-AndrewNeural` `+10%`) + Character (`en-US-ChristopherNeural`), `-58 dB` trim -> `voice.wav` + `word_timings.json` |
-| **Audio Master** | **FFmpeg** + Real Documentary Music / Foley Pack | Mix mono voice (`-18.6 dBFS` + Air EQ) + real stereo music (`-20 to -15 dB` under voice) + real stereo foley/SFX (`2.5–3.5 / 10 s`, first whoosh `≤ 0.25 s`) -> `loudnorm=I=-14:TP=-1.2:LRA=4` |
+| **Captions** | `<DocumentaryCaptions />` driven by `word_timings.json` | **`21–24 px` actual cap height** (**`38–40 px` CSS**), white `#FFF`, 360° dual-layer shadow, `Y = 71.9%`, *italic* for character dialogue, z-index above VFX |
+| **Voice & Timing** | **Edge-TTS** (`edge_tts`) + **Faster-Whisper** alignment | Narrator (`en-US-AndrewNeural` `+10%`) + Character (expressive pitch lift `+10–22%` / `+15..+45 Hz` on Cutaway #1), `-58 dB` trim -> `voice.wav` + `word_timings.json` |
+| **Audio Master** | **FFmpeg** + Real Documentary Music / Foley Pack | Mix mono de-essed voice (Rule #9) + real stereo music (`-20 to -15 dB` under voice) + real stereo foley/SFX from `./assets/` (`2.5–5.8 / 10 s`) -> `loudnorm=I=-14:TP=-1.5:LRA=4` |
 
 ---
 
@@ -56,14 +56,14 @@ Every Short stores a single source-of-truth `timeline.json` feeding Remotion:
 - **Step 4 (`look`):** Palette JSON + SVG character states (`act1`, `act2`, `act3`) + static lookboard PNGs.
 - **Step 5 (`greybox`):** `timeline.json` + fast Remotion draft render (`720p` or low-bitrate preview) with approved voice.
 - **Step 6 (`test frames`):** `npx remotion still` at key timestamps (`0.00 s`, `0.50 s`, Cutaways #1–#3, Twist 2, rolling counter) -> **automated OpenCV Hard QA Gate** (`Canny edge ≥ 5.0%` map / `≥ 2.5%` cutaway, `a* -2.5..+2.5`, Twist 2 `sat ≥ 95`, Ending `b* ≥ +2.0`, caption cap `21–24 px`).
-- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render (`CRF 22` H.264 or AV1 for lean size, Rec. 709) + FFmpeg 2-pass linear `-14.0 LUFS` (`LRA 2.5–3.5 LU`) audio master mux -> final `.mp4` + automated QA check against [LESSONS.md](../LESSONS.md) Rules #6–#7.
+- **Step 7 (`render`):** Full `1080×1920 @ 30 fps` Remotion render (`CRF 22` H.264, Rec. 709) + FFmpeg 2-pass linear `-14.0 LUFS` (`TP=-1.5 dBTP`, `LRA 2.4–3.0 LU`) audio master mux -> final `.mp4` + automated QA check **plus visual inspection of 5–6 extracted frames** against [LESSONS.md](../LESSONS.md) Rules #6, #9, #10, #11 & #12.
 
 ---
 
 ## 4. Pure-Code V3 Patterns (No `image-generator`)
 
 - **Non-tiling Territory Flag Masks:** Set `patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1"` on SVG `<pattern>` flags so each country/state shows exactly one stretched flag silhouette.
-- **Seamless Multi-Tier Map Crossfade:** Delay `macroOpacity` / `detailOpacity` ramp-in until the higher-LOD plate fully covers the `1080×1920` viewport (e.g., `z8` starting at `zoom 8.2`, `z11` starting at `zoom 9.8`) so zero rectangular edges ever appear.
+- **Seamless Multi-Tier Map Crossfade (Rule #10):** Bring mid-tier `z=7/8` plates in early (`zoom 5.8–6.8`) so `1–2 s` zoom stays sharp, and delay high-res `z=11` detail ramp-in until full viewport coverage (`zoom ≥ 10.6`) so zero rectangular edges ever appear.
 - **Optical Radial Zoom Blur (CSS/Remotion):** Stack the razor-sharp center map plane beneath 2 slightly scaled outer shells using `WebkitMaskImage: radial-gradient(circle at 50% 48%, transparent 24%, black 82%)` + `filter: blur(3.2px)` driven by camera `blur` velocity.
 - **Crisis Zone Overlay:** Use an axis-aligned `<linearGradient>` clipped cleanly to the border coordinate (`stroke="none"`) instead of stroking a rough background polygon across inland cities.
 - **Procedural SVG Cutaway Textures:** Lift 2D cutaway `Canny edge` to `4.0–5.5%` using `<pattern>` chain-link fences, perspective cobblestone masonry, and organic `240×160` irregular pebble/sand scatter (never uniform horizontal grid lines inside repeating sand tiles).

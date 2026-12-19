@@ -4,7 +4,7 @@ Measured from `ref 2` (Hit: `283` words, `91.18 s`, `186.2 WPM`) vs. `ref 1` (Fl
 
 ---
 
-## 1. Story Architecture (`80–95 s` | `250–295` Words)
+## 1. Story Architecture (`80–102 s` | `250–300` Words | `175–195 WPM`)
 
 | Act | Time Window | % of Video | Purpose & Mandatory Elements |
 | :--- | :---: | :---: | :--- |

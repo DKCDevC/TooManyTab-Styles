@@ -36,7 +36,7 @@ Measured frame-by-frame from `ref 2` (Hit, `2,734` frames @ 30 fps) vs. `ref 1` 
 ---
 
 ## 3. Rules (Camera & Cinematography)
-- **ALWAYS** start `0.00 s` already in camera motion (mid-zoom or mid-pan).
-- **ALWAYS** favor smooth `0.8–2.5 s` eased camera glides over jittery micro-twitches.
+- **ALWAYS** start `0.00 s` already in camera motion (mid-zoom or mid-pan, `f0→f5 MAD ≥ 11.5`, 3-ref `12–16`).
+- **ALWAYS** favor smooth `0.8–2.5 s` eased camera glides (`48–75%` moving in Mode A/C; `27–55%` allowed in **Mode B** static split-maps so glowing borders/arcs read sharply).
 - **ALWAYS** lock the 2D cutaway horizon at `Y = 42–55%` so characters sit cleanly above the `70–74%` caption band.
-- **NEVER** hold a static camera longer than `5.0 s` in the middle of the Short.
+- **NEVER** hold a static *unchanging* cutaway longer than `5.0 s` in the middle of the Short (`7.5–8.5 s` dual-character cutaways are allowed only when the environment actively morphs every `~3.5 s`, per Rule #11).

@@ -11,7 +11,8 @@ Measured from `ref 2` (Hit) vs. `ref 1` (Flop) using EBU R128 `loudnorm`, stereo
 | **Integrated Loudness** | **`-14.03 LUFS`** | `-14.07 LUFS` | **`-14.0 ± 0.5 LUFS`** |
 | **True Peak** | **`-1.11 dBTP`** | `-2.35 dBTP` | **`-1.5 to -1.0 dBTP`** |
 | **Loudness Range (LRA)** | **`2.70 LU`** | `2.70 LU` | **`2.5–3.5 LU`** *(use `loudnorm=LRA=4` to avoid crushing to `< 2.0 LU`)* |
-| **Air Sparkle (`6–16 kHz` Mono / Stereo)** | **`-31.9 / -51.7 dBFS`** | — | **Mono `≥ -34.5 dBFS` · Stereo `≥ -54.0 dBFS`** |
+| **Reference Naming Note** | Earlier sections (`ANALYSIS.md` §§1–5) labeled **Flop (US Dollar)** as `ref 1` and **Hit (Giant Lake)** as `ref 2`. From Rules #11–#12 onward, the **3 Viral Refs** are **Ref #1 (*Giant Lake*)**, **Ref #2 (*Japan Electricity*)**, and **Ref #3 (*Houston Port City*)**. |
+| **Air Sparkle (`6–16 kHz`)** | Reference measurement only (Mono `-32..-33.5 dBFS` · Side `-52..-55 dBFS`) — **Rule #9 strictly forbids synthetic white-noise shimmer to chase this metric.** |
 | **Voice Pace** | **`186.2 WPM`** | `165.7 WPM` | **`180–195 WPM`** |
 | **Voice Median RMS** | **`-18.64 dBFS`** (mono) | `-18.68 dBFS` (mono) | **`-19.0 to -18.0 dBFS`** |
 | **Music Bed Under Voice** | **`-19.7 to -15.2 dB`** rel. voice | `-21.2 to -15.9 dB` rel. voice | **`-20 to -15 dB` under voice** *(prefer real instrumental documentary bed over `numpy` synth)* |
@@ -26,8 +27,8 @@ Measured from `ref 2` (Hit) vs. `ref 1` (Flop) using EBU R128 `loudnorm`, stereo
   - Narrator: Crisp, energetic, conversational storyteller at `180–195 WPM` (e.g., `en-US-AndrewNeural` `+10%` rate, mono-centered).
   - Recurring Character: Distinct voice/pitch/rate per act (happy/bright in Act 1, frantic/higher in Act 2, dry/deadpan `-2% / -4Hz` in Act 3).
 - **Controlled Pauses:**
-  - Standard inter-sentence pauses: **`0.12–0.24 s`** (keep **`≤ 10` pauses `≥ 0.25 s`** total so narration flows seamlessly — never insert fixed `0.35–0.45 s` gaps between every TTS sentence).
-  - Add subtle broadcast Air EQ on TTS (`highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.8,treble=g=3.5:f=7000`) to match real studio mic sparkle.
+  - Standard inter-sentence pauses: **`6–21` short natural breaths `≤ 0.55 s`** (keep tight `0.12–0.24 s` pacing for punchy stories; `0.65–0.75 s` reserved strictly for the final callback beat).
+  - Apply **smooth de-essed EQ** on TTS (Rule #9): `highpass=f=85,equalizer=f=300:t=q:w=1.2:g=-2.6,equalizer=f=2400:t=q:w=1.0:g=1.6,equalizer=f=5200:t=q:w=1.4:g=-1.2,highshelf=f=7500:g=2.4,deesser=i=0.45:m=0.5:f=0.55,lowpass=f=13500`. *(Never use raw `treble=g=3.5` without a de-esser.)*
   - Final punchline setup beat: **`0.65–0.75 s`** deliberate comedic pause right before the final callback line (`ref 2: 0.74 s` at `88.86–89.60 s`).
 - **0.00 s Trim Rule:** Trim leading silence gently (`-58 dB` threshold, never `-45 dB` which clips soft consonants like `"If"`) so the first spoken word lands at `0.00–0.05 s`.
 
@@ -48,17 +49,17 @@ Measured from `ref 2` (Hit) vs. `ref 1` (Flop) using EBU R128 `loudnorm`, stereo
   2. **Preserve natural `LRA 2.5–3.5 LU`:** Apply subtle act-level vocal dynamics (`+0.75 dB` hook/crisis, `-0.7 dB` calm setup, `-1.4 dB` cutaways with `150 ms` smoothing), soft-clip transients gently (`0.78 * tanh(mix/0.78)`), then run **2-pass linear `loudnorm`**:
      ```powershell
      # Pass 1: measure
-     ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.2:LRA=5:print_format=json" -f null -
+     ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=4:print_format=json" -f null -
      # Pass 2: apply exact measured values with linear=true
-     ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.2:LRA=5:measured_I=<I>:measured_LRA=<LRA>:measured_TP=<TP>:measured_thresh=<TH>:offset=<OFF>:linear=true:print_format=summary" -c:a aac -b:a 192k -ar 44100 final_audio.m4a
+     ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=4:measured_I=<I>:measured_LRA=<LRA>:measured_TP=<TP>:measured_thresh=<TH>:offset=<OFF>:linear=true:print_format=summary" -c:a aac -b:a 192k -ar 44100 final_audio.m4a
      ```
 
 ---
 
 ## 4. Local Real Foley & SFX Library (`assets/`)
 
-A real studio foley/SFX pack (**880 `.wav` files, ~809 MB**) is installed locally at:
-`H:\Video\TooManyTab-Styles\assets\BVKER - Footsteps Foley Sound Effects\` *(gitignored via `*.wav` / `*.mp3` — never commit audio binaries to GitHub)*.
+A real studio foley/SFX pack (**874 `.wav` files, ~806.5 MB**) is tracked via **Git LFS** in this repo at:
+`./assets/BVKER - Footsteps Foley Sound Effects/` *(local Windows mirror: `H:\Video\TooManyTab-Styles\assets\...`)*.
 
 **Default Priority:** ALWAYS prefer real stereo `.wav` files from this library over synthetic `numpy` SFX bursts. Ignore any `__MACOSX/` or `._*` AppleDouble metadata stubs (`120–312 B`).
 

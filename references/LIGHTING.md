@@ -38,6 +38,6 @@ Measured frame-by-frame from `ref 2` (Hit) vs. `ref 1` (Flop) across all 30 fps 
 ---
 
 ## 4. Rules (Lighting)
-- **ALWAYS** grade high-key (`CIELAB L* 55–68`, `< 0.5%` shadow crush, `8–15%` corner vignette).
+- **ALWAYS** match lighting to the selected Visual Mode (see [COLOR_GRADING_SCIENCE.md](COLOR_GRADING_SCIENCE.md) Section 5): **Mode A Daylight** (`L* 55–68`, `< 0.5%` crush, `8–15%` vignette), **Mode B Moody Glow** (`L* 28–36`, `≤ 1.3%` crush, `≤ 38.5%` vignette with glowing accents), or **Mode C Vintage Parchment** (`L* 38–56`, `30–35%` vignette).
 - **ALWAYS** maintain a unified top-left (`~315°`) key light across terrain, 3D miniatures, particles, and 2D characters.
-- **NEVER** crush shadows (`> 2%`) or apply heavy tunnel vignettes (`> 25%`).
+- **NEVER** crush shadows (`> 2%`) or create muddy unmotivated dark interiors with no bright focal contrast (`ref 1` Flop mint room mistake).

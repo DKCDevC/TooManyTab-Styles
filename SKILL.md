@@ -1,9 +1,9 @@
 ---
 name: toomanytabs-style
 description: >-
-  TooManyTabs Style: Creates vertical 9:16 map-explainer Shorts (80-95 s) using
+  TooManyTabs Style: Creates vertical 9:16 map-explainer Shorts (85-102 s) using
   Pipeline 1 (Remotion + MapLibre/Mapbox + SVG + TTS + FFmpeg) following the
-  measured viral grammar in references/ANALYSIS.md and living rules in LESSONS.md.
+  3-ref viral grammar in references/ANALYSIS.md and living rules in LESSONS.md.
   Use whenever the user asks to brainstorm, write, design, test, or render a
   vertical Short in the TooManyTabs Style, or gives feedback to refine the style.
 ---
@@ -32,17 +32,17 @@ description: >-
 | Parameter | Target Range | Details |
 | :--- | :--- | :--- |
 | **Format & Export** | `1080×1920` (`9:16`), `30 fps` | Pipeline 1: **Remotion** (React/TS) + **MapLibre/Mapbox** 3D relief maps + **SVG** pill-character rigs + **TTS/alignment** + **FFmpeg** mastering |
-| **Total Runtime** | **`80–95 s`** (sweet spot `85–92 s`) | Locked `80–95 s` only; `250–295` spoken words |
-| **First Second (`0.00–1.00 s`)** | Motion at **`0.00 s`** (`f0→f5 MAD ≥ 5.5`, target `≥ 9.0`), word at **`0.00–0.05 s`**, caption at **`0.00 s`**, stereo whoosh at **`0.15–0.25 s`** (`-12 to -10 dBFS`), **vector-clipped flag mask** by **`0.50 s`** | Frame `0.00 s` is already mid-zoom/pan with radial motion blur (never flat CSS blur or overlapping HTML pills) |
-| **Script Beats** | Hook **`0–12%`** (`8–11 s`) -> Setup **`12–36%`** (Cutaway #1 at **`14–20%`**) -> **Twist 1 `45–53%`** (Cutaway #2) -> **Twist 2 / Escalation `66–75%`** -> Callback Ending **`90–100%`** (Cutaway #3) | Rule of Three with **1 original recurring 2D character** who visibly evolves/ages and pays off line 1 |
-| **Voice Pace** | **`180–195 WPM`** | Narration avg **`12–16` words/sentence**; character dialogue **`3–6` words**; pauses **`0.30–0.58 s`** (`0.65–0.80 s` beat reserved for final punchline) |
-| **Camera & Shots** | **`48–75%` moving** (optical flow `> 0.35 px`, `flow_mean ≥ 1.5 px`), **`16–22` moves/min**, **`1–3` hard cuts** (exiting 2D cutaways), **`5–7` smooth transitions** | Radial-blur whip-zooms on WebGL 3D map; `0.25–0.35 s` crossfades *into* 2D cutaways; **hard cuts** *out*; mid-video 2D cutaways **`2.0–5.0 s` max** |
-| **Visuals & Detail** | Mean brightness **`135–175 / 255`**, **`CIELAB L* 55–68`**, shadow crush **`< 0.5%`**, corner vignette **`8–15%`**, **`Canny edge density ≥ 5.0%` (map) / `≥ 2.5%` (cutaway)** | Top-left (`~315°`) virtual sun + 3D isometric map miniatures; textured multi-layer cutaways with companion props (no crude primitive triangles/ovals/floating buildings) |
-| **Color Science & Arc** | Neutral-warm complementary palette (**`a* -2.5 to +2.5`**, **`b* +8 to +18`**, sat `85–115 / 255`) | Twist 2 climax keeps **`sat ≥ 95`** (no muddy grey storm wash); Ending balances blue water with warm sand/dock (`25–35%` bottom) so **`Ending b* ≥ +2.0`** |
-| **VFX & Transitions** | **15–20** controlled radial-blur whip-zoom bursts (`0.3–1.1 s`, min sharpness `≥ 90`) | `7–10` frame crossfades *into* 2D cutaways, single-frame **hard cuts** *out*; VHS scanline + `1–3 px` jitter (captions *above* VFX); **vector-clipped flag masks** with `2–3 px` white strokes + `8–12 px` focal bloom; diegetic `liquid-fill`/glow counters attached to landmarks |
-| **Characters & Micro-Motion** | Cutaway **`MAD ≥ 1.0`** (`≥ 80%` active frames); **`3–5` rolling counters** (`km`, `%`, `tons`, `×2`) | Pill-bodied 2D vector rig (no neck, round head, stubby arms, no heavy black ink outlines, `1–2 px` tonal strokes + drop shadow) + **companion animal/secondary prop**; emotion via sclera size, flat half-lids, eyebrows, mouth |
+| **Total Runtime** | **`80–102 s`** (sweet spot `85–98 s`) | `250–300` spoken words across 3 viral refs (`91.2 / 97.6 / 101.5 s`) |
+| **First Second (`0.00–1.00 s`)** | Motion at **`0.00 s`** (`f0→f5 MAD ≥ 11.5`, target `12–16`), word at **`0.00–0.05 s`**, caption at **`0.00 s`**, stereo whoosh at **`0.15–0.37 s`**, **vector-clipped flag mask** by **`0.50 s`** | Frame `0.00 s` is already mid-zoom/pan with radial motion blur (never flat CSS blur or overlapping HTML pills) |
+| **Script Beats** | Hook **`0–16%`** (`8–16 s`) -> Setup **`12–40%`** (Cutaway #1) -> **Twist 1 `44–53%`** (Cutaway #2) -> **Twist 2 / Escalation `66–80%`** -> Callback Ending **`90–100%`** (Cutaway #3) | Rule of Three with **1 original recurring 2D character** who visibly evolves/ages and pays off line 1 |
+| **Voice Pace** | **`175–195 WPM`** | Narration avg **`12–16` words/sentence**; character dialogue **`2–6` words**; **`6–21` short natural breaths `≤ 0.55 s`** (`0.65–0.75 s` reserved strictly for final punchline) |
+| **Camera & Shots** | Mode A/C: **`48–75%` moving** (`flow_mean ≥ 1.0–1.5 px`); Mode B split-map: **`27–55%` moving** | Radial-blur whip-zooms on WebGL 3D map; `0.25–0.35 s` crossfades *into* 2D cutaways; **hard cuts** *out*; mid-video cutaways `2.0–5.0 s` (`7.5–8.5 s` OK only if morphing every `~3.5 s`) |
+| **Visuals & Detail** | **3 Visual Modes (choose by theme):** **Mode A Daylight** (`L* 55–68`, vig `8–15%`) · **Mode B Moody Glow** (`L* 28–36`, Sat `139–212`, vig `≤ 38.5%`) · **Mode C Vintage Parchment** (`L* 38–56`, Sat `52–84`, vig `30–35%`) | **`Canny edge ≥ 5.0%` (map, 3-ref `6.0–7.6%`) / `≥ 2.5%` (cutaway)**, shadow crush `< 0.5–1.3%`, top-left (`~315°`) virtual sun + 3D miniatures |
+| **Color Science & Arc** | Neutral-warm or complementary glow (`a* -2.7 to +2.5`, Twist 2 `sat ≥ 95`) | Avoid green-swamp Flop casts (`a* < -4.0`); Mode A blue-water Ending balances warm sand/dock (`25–35%` bottom) so **`Ending b* ≥ +2.0`** |
+| **VFX & Transitions** | **15–20** controlled radial-blur whip-zoom bursts (`0.3–1.1 s`, min sharpness `≥ 90`) | `7–10` frame crossfades *into* 2D cutaways, single-frame **hard cuts** *out*; VHS scanline + `1–3 px` jitter (captions *above* VFX); **vector-clipped flag masks** with `2–3 px` white strokes + `8–12 px` focal bloom; diegetic `liquid-fill`/glow counters (**SVG `width ≥ 920 px`**) |
+| **Characters & Micro-Motion** | Cutaway **`MAD ≥ 1.0`** (`≥ 80%` active frames); **`3–5` rolling counters** (`km`, `%`, `tons`, `×2`) | Pill-bodied 2D vector rig (no neck, round head, stubby arms; **tonal strokes** *or* optional **crisp `2–4 px` `#231f20` outlines** for sticker pop per Rule #12) + **companion animal/prop** |
 | **Captions (Locked)** | **`21–24 px` actual cap height** (**`38–40 px` CSS**), centered at **`Y = 1350–1410 px`** (`70–73.5%` from top) | Clean white sans-serif + **360° dual-layer soft drop shadow**; **`2–4` words/chunk** (`0.7–1.0 s`), **`0.00 s`** to end; ***italic*** for character dialogue; zero bright vertical lines behind caption band |
-| **Audio & Loudness** | **`-14.0 ± 0.5 LUFS`**, True Peak **`-1.5 to -1.0 dBTP`**, **LRA `2.5–3.5 LU`**, **`Air 6–16 kHz` `≥ -34.5 dBFS` mono / `≥ -54 dBFS` stereo** | Prefer real documentary music + real foley SFX over pure `numpy` synths; tight inter-sentence pauses **`0.12–0.24 s`** (`≤ 10` pauses `≥ 250 ms`; `0.65–0.75 s` only before final punchline); first stereo whoosh `≤ 0.25 s` |
+| **Audio & Loudness** | **`-14.0 ± 0.1 LUFS`**, True Peak **`-1.5 dBTP` pre-AAC** (`≤ -1.0 dBTP` final), **LRA `2.4–3.0 LU`**, `0` clip | Prefer real documentary music + real foley from `./assets/` (`2.5–5.8 / 10 s`); **clean de-essed EQ (NO white-noise air shimmer — Rule #9)**; Cutaway #1 expressive pitch jump (`+15..+45 Hz`); **`6–21` short breaths `≤ 0.55 s`** |
 
 ---
 
@@ -53,9 +53,9 @@ description: >-
 2. **ALWAYS** burn in clean white documentary captions (`38–40 px` CSS / `21–24 px` actual cap height, 360° dual-layer soft shadow, `70–73.5%` Y, `2–4` words/chunk) from `0.00 s` to the final frame, using ***italic*** for character dialogue, with zero bright vertical lines crossing behind the text.
 3. **ALWAYS** structure the script with **two twists**: Twist 1 at `45–53%` AND Twist 2 / Escalation at `66–75%`.
 4. **ALWAYS** cast **1 original recurring 2D character** across **3 escalating cutaways** (`~15%`, `~50%`, `~92%`) who visually evolves/ages and delivers a double callback to line 1 and Cutaway #1.
-5. **ALWAYS** keep mid-video 2D cutaways **`≤ 5.0 s`** and exit them with a crisp **hard cut** back to the moving map.
-6. **ALWAYS** include **`3–5` animated rolling data counters** and keep characters/props/water/clouds **`90%+` alive** with idle micro-animations even when the camera is locked.
-7. **ALWAYS** maintain high-key, mobile-readable lighting & color science (`CIELAB L* 55–68`, `< 0.5%` shadow crush, `8–15%` corner vignette, consistent top-left `~315°` key light, complementary warm/neutral ground vs. saturated focal accent, and intentional 10-second color-arc shifts across twists), brisk narration (`180–195 WPM`), and mastered audio (`-14.0 LUFS`, `-1.5 to -1.0 dBTP`, music `-20 to -15 dB` under voice, `2.5–3.5` SFX / `10 s`).
+5. **ALWAYS** keep mid-video 2D cutaways **`≤ 5.0 s`** (`7.5–8.5 s` allowed only when the environment actively morphs every `~3.5 s`) and exit them with a crisp **hard cut** back to the moving map.
+6. **ALWAYS** include **`3–5` animated rolling data counters** (`SVG width ≥ 920 px`, Rule #10) and keep characters/props/water/clouds **`90%+` alive** with idle micro-animations even when the camera is locked.
+7. **ALWAYS** choose the **theme-matched Visual Mode (`Mode A / B / C`)** at Step 4 (top-left `~315°` key light, crisp complementary contrast, `Canny edge ≥ 5.0%`), brisk narration (`175–195 WPM`), and clean de-essed audio (`-14.0 ± 0.1 LUFS`, `TP=-1.5 dBTP` pre-AAC, `LRA 2.4–3.0 LU`, Rule #9).
 8. **ALWAYS** apply controlled, layered VFX: `0.3–1.1 s` radial-blur whip-zooms (keeping minimum sharpness `≥ 90` so frames stay readable), `7–10` frame crossfades *into* 2D cutaways and single-frame hard cuts *out*, VHS scanline rewind with captions composited *above* the distortion, `2–3 px` white border strokes + `8–12 px` feathered focal bloom, and weather/particle/liquid-fill counter VFX.
 9. **ALWAYS** invent **100% original** stories, characters, costumes, names, logos, and scenes.
 10. **ALWAYS** stop after every single workflow step and wait for explicit user OK before moving to the next step.
@@ -66,7 +66,7 @@ description: >-
 2. **NEVER** omit burned-in captions or place them inside the bottom `22%` YouTube Shorts UI zone (`Y > 1500 px`).
 3. **NEVER** let the second half (`55–90%`) become a flat chronological list without a second reversal/escalation.
 4. **NEVER** hold a static mid-video 2D cutaway longer than `5.5 s`, or waste time on one-off skit characters who never pay off.
-5. **NEVER** use a dark/murky analogous palette (`L* < 45`, brightness `< 110 / 255`, `> 2%` shadow crush, heavy `> 25%` corner vignette, green cast **`a* < -4.0`**, Twist 2 `sat < 80`, or cold blue Ending **`b* < 0`**), crude primitive cutaway shapes (single-triangle trees, flat oval clouds, floating structures), overlapping HTML pills in place of real vector flag masks, heavy black cartoon ink outlines, or disorienting over-blurred whip-zooms (`sharpness < 30`).
+5. **NEVER** use muddy unmotivated dark green-swamp palettes (`a* < -4.0`, `> 2%` shadow crush, Twist 2 `sat < 80`, or cold blue Mode A Ending `b* < 0`), crude primitive cutaway shapes (single-triangle trees, flat oval clouds, floating structures), overlapping HTML pills in place of real vector flag masks, synthetic white-noise air shimmer (Rule #9), or disorienting over-blurred whip-zooms (`sharpness < 30`). Note: intentional **Mode B** dark glow maps (`L* 28–36`, vig `≤ 38.5%`) and **Mode C** vintage parchment maps are valid when paired with bright glowing/inked focal contrast (`Canny edge ≥ 5.0%`).
 6. **NEVER** drop narration below `170 WPM` or fill the script with choppy 6-word sentences separated by constant `0.45 s` pauses.
 7. **NEVER** copy any character, costume, name, logo, map sequence, or gag from the reference videos.
 8. **NEVER** skip ahead to the next workflow step without the user's explicit OK.
@@ -98,8 +98,8 @@ Execute strictly in this order. **STOP and ask for the user's OK after EVERY ste
 - **STOP — ask user for OK on the script.**
 
 ### Step 3 — `voice`
-- Generate the voiceover audio (TTS) at `180–195 WPM` with distinct delivery for narrator vs. character lines, tight inter-sentence pauses (`0.12–0.24 s`, `≤ 10` pauses `≥ 250 ms`; `0.65–0.75 s` strictly for final punchline), and subtle Air EQ (`+2.5–3.5 dB @ 7 kHz`). Run word-level timestamp alignment and verify total duration is `80–95 s` with first word at `0.00–0.05 s`.
-- Share the audio file + word-timing summary (incl. pause count & `Air 6–16 kHz`).
+- Generate the voiceover audio (TTS) at `175–195 WPM` with distinct expressive delivery for narrator vs. character lines (Cutaway #1 pitch lift `+15..+45 Hz`), tight natural breaths (`6–21` pauses `≥ 250 ms`, max `≤ 0.55 s`; `0.65–0.75 s` strictly for final punchline), and **smooth de-essed EQ** (Rule #9 — NO harsh raw treble boost or synthetic air shimmer). Run word-level timestamp alignment and verify total duration is `80–102 s` with first word at `0.00–0.05 s`.
+- Share the audio file + word-timing summary (incl. pause count & listening check for zero hiss).
 - **STOP — ask user for OK on voice, pacing, and pauses.**
 
 ### Step 4 — `look`
@@ -117,8 +117,8 @@ Execute strictly in this order. **STOP and ask for the user's OK after EVERY ste
 - **STOP — ask user for OK on final visual polish.**
 
 ### Step 7 — `render`
-- Render the full `1080×1920 @ 30 fps` Remotion video (H.264 `CRF 21–22` or AV1 for lean size, Rec. 709) with all micro-animations (`MAD ≥ 1.0`), mix mono voice + real documentary stereo music (`-20 to -15 dB` under voice) + real stereo foley/SFX (`2.5–3.5 / 10 s`, first whoosh `≤ 0.25 s`) in FFmpeg, and master to `-14.0 ± 0.5 LUFS` (`-1.5 to -1.0 dBTP`, **`LRA 2.5–3.5 LU`** using `loudnorm=I=-14:TP=-1.2:LRA=4`).
-- Run the final automated QA gate (`LESSONS.md` Rule #6 table: loudness, LRA, `Air 6–16 kHz`, pause count, duration, `0.00 s` MAD, `flow_moving_pct`, `a*`/`b*`, `edge_density`, caption coverage) and deliver the finished `.mp4`.
+- Render the full `1080×1920 @ 30 fps` Remotion video (H.264 `CRF 22`, Rec. 709) with all micro-animations (`MAD ≥ 1.0`), mix mono de-essed voice + real documentary stereo music (`-20 to -15 dB` under voice) + real stereo foley/SFX from `./assets/` (`2.5–5.8 / 10 s`, first whoosh `≤ 0.37 s`) in FFmpeg, and master via **2-pass linear `loudnorm=I=-14:TP=-1.5:LRA=4`** (`0` clip, zero hiss).
+- Run the final automated QA gate (`LESSONS.md` Rules #6, #9, #10, #11, #12) **AND inspect 5–6 extracted frames directly from the final MP4** before delivering.
 - **STOP — ask user for final OK and log any feedback into [LESSONS.md](./LESSONS.md).**
 
 ---
