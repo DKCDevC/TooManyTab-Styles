@@ -75,3 +75,10 @@
 ### Rule #8 — Prefer Real Local Foley/SFX Library Over `numpy` Synth (2026-12-19)
 - **Trigger / Context:** User added the real `BVKER - Footsteps Foley Sound Effects` pack (`880` `.wav` files, `809 MB`) into `H:\Video\TooManyTab-Styles\assets\`.
 - **Rule:** ALWAYS prefer real `.wav` SFX/foley from `H:\Video\TooManyTab-Styles\assets\BVKER - Footsteps Foley Sound Effects\` (mapped in [SOUND_AUDIO_MIX.md](references/SOUND_AUDIO_MIX.md) Section 4: `Transitions`, `Pops`, `Clicks`, `Thud`, `Bass Drops`, `Beep`, `Vinyl Crackles`, `Car`, `Forest`, `Urban`, `Drones`) over synthetic `numpy` SFX. Ignore `__MACOSX` / `._*` stubs, and keep `*.wav` / `*.mp3` gitignored so large audio packs are never committed.
+
+### Rule #9 — Clean Natural Vocal Mastering & Expressive Cutaways (No Synthetic Air Hiss) (2026-12-19)
+- **Trigger / Context:** User feedback (`"bị xì"`) after pumping filtered white-noise `air shimmer` (`6.2–14.5 kHz`) and aggressive treble EQ (`+6 dB @ 6.8 kHz`) to chase Ref's `Centroid` / `Air Side` numbers, combined with segment findings from `analysis v2.md`.
+- **Rule:**
+  - **NEVER** inject filtered white-noise/hiss layers to hit synthetic `Air Side` or `Spectral Centroid` targets, and NEVER boost TTS treble past `+3 dB` without a de-esser. **Clean ear-verified audio always overrides spectral metrics.**
+  - **ALWAYS** process TTS voice with smooth de-essed EQ: `highpass=f=85,equalizer=f=300:t=q:w=1.2:g=-2.6,equalizer=f=2400:t=q:w=1.0:g=1.6,equalizer=f=5200:t=q:w=1.4:g=-1.2,highshelf=f=7500:g=2.4,deesser=i=0.45:m=0.5:f=0.55,lowpass=f=13500`, and low-pass outdoor/urban ambience beds at `6000 Hz` (`-31 to -32 dB`).
+  - **ALWAYS** give **Cutaway** character lines distinct pitch/energy separation from the Map narrator (e.g., Act 1 cheerful `+10%`, Act 2 surprised `+22%`, Act 3 deadpan), and master via **2-pass linear `loudnorm=I=-14:TP=-1.5:LRA=4`** so final AAC stays safely below `-1.0 dBTP` with zero clipping.

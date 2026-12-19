@@ -79,7 +79,9 @@ A real studio foley/SFX pack (**880 `.wav` files, ~809 MB**) is installed locall
 
 ## 5. Rules (Sound & Audio Mix)
 - **ALWAYS** pull real Foley/SFX from `assets/BVKER - Footsteps Foley Sound Effects/` first before falling back to synthetic `numpy` SFX.
-- **ALWAYS** keep voice mono-centered and stereo SFX/music wide around it, mastered to `-14.0 LUFS` and `-1.5 to -1.0 dBTP` via 2-pass linear `loudnorm`.
+- **ALWAYS** process TTS voice with gentle de-essed EQ (`highpass=f=85`, cut `300 Hz -2.6 dB`, presence `2400 Hz +1.6 dB`, soften `5200 Hz -1.2 dB`, `highshelf=7500 Hz +2.4 dB`, `deesser=i=0.45:m=0.5:f=0.55`, `lowpass=f=13500`), low-pass outdoor/urban ambience at `6000 Hz`, and separate Cutaway character pitch per act (Act 1 `+10%`, Act 2 `+22%`, Act 3 deadpan).
+- **ALWAYS** master to `-14.0 LUFS` and **`TP=-1.5 dBTP`** via 2-pass linear `loudnorm` so AAC encoding stays safely below `-1.0 dBTP`.
+- **NEVER** inject filtered white-noise `air shimmer` or boost raw TTS treble sharply just to hit synthetic `Air Side` / `Centroid` metrics.
 - **ALWAYS** strip dead internal TTS pauses (`silenceremove`) while preserving the `0.65–0.75 s` comedic beat before the final callback line.
 - **ALWAYS** land the first loud SFX whoosh by `0.35 s`.
 - **NEVER** let narration drop below `170 WPM` or bury voice under music louder than `-14 dB` relative to speech.
