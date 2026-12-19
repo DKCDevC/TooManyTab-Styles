@@ -1,10 +1,12 @@
-# Keep only the TooManyTabs Style skill in this repo
+# Keep only the TooManyTabs Style skill + LFS audio assets in this repo
 shorts/
 node_modules/
 dist/
 out/
 *.wav
+!assets/**/*.wav
 *.mp3
 *.log
 .DS_Store
+._*
 Thumbs.db
