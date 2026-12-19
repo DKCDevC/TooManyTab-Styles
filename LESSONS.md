@@ -71,3 +71,7 @@
     - Tint Twist 2 crisis territory with a clean axis-aligned `<linearGradient>` locked to the border (`stroke="none"` — no stray diagonal border strokes).
     - Animate rolling counters with SVG **liquid-fill wave** masks inside numerals.
   - **ALWAYS (Lean Export):** Render final Remotion H.264 video at **`--crf=22`** (`~55 MB` for `85 s` @ `1080×1920`, ~40% smaller than `CRF 20` with visually identical sharpness).
+
+### Rule #8 — Prefer Real Local Foley/SFX Library Over `numpy` Synth (2026-12-19)
+- **Trigger / Context:** User added the real `BVKER - Footsteps Foley Sound Effects` pack (`880` `.wav` files, `809 MB`) into `H:\Video\TooManyTab-Styles\assets\`.
+- **Rule:** ALWAYS prefer real `.wav` SFX/foley from `H:\Video\TooManyTab-Styles\assets\BVKER - Footsteps Foley Sound Effects\` (mapped in [SOUND_AUDIO_MIX.md](references/SOUND_AUDIO_MIX.md) Section 4: `Transitions`, `Pops`, `Clicks`, `Thud`, `Bass Drops`, `Beep`, `Vinyl Crackles`, `Car`, `Forest`, `Urban`, `Drones`) over synthetic `numpy` SFX. Ignore `__MACOSX` / `._*` stubs, and keep `*.wav` / `*.mp3` gitignored so large audio packs are never committed.

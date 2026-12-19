@@ -55,7 +55,30 @@ Measured from `ref 2` (Hit) vs. `ref 1` (Flop) using EBU R128 `loudnorm`, stereo
 
 ---
 
-## 4. Rules (Sound & Audio Mix)
+## 4. Local Real Foley & SFX Library (`assets/`)
+
+A real studio foley/SFX pack (**880 `.wav` files, ~809 MB**) is installed locally at:
+`H:\Video\TooManyTab-Styles\assets\BVKER - Footsteps Foley Sound Effects\` *(gitignored via `*.wav` / `*.mp3` — never commit audio binaries to GitHub)*.
+
+**Default Priority:** ALWAYS prefer real stereo `.wav` files from this library over synthetic `numpy` SFX bursts. Ignore any `__MACOSX/` or `._*` AppleDouble metadata stubs (`120–312 B`).
+
+| TooManyTabs Event | Real Library Subfolder | Usage |
+| :--- | :--- | :--- |
+| **Opening & Whip-Zoom Whooshes** | `Synth Sounds\Transitions` | First SFX `≤ 0.25 s`, map camera glides |
+| **Flag / Pin / Pill Pop-Ins** | `Real Sounds\Pops` | Soft playful pop on country/stat reveals |
+| **Rolling Counter Ticks** | `Real Sounds\Clicks` | Subtle crisp ticks during number rolls |
+| **Barrier Slam / Map Stamp** | `Real Sounds\Thud` | Heavy grounded impact hits |
+| **Twist 2 Crisis Reveal** | `Synth Sounds\Bass Drops` | Dramatic low-end drop on turning point |
+| **Alert `!` Badge / Border Ping** | `Synth Sounds\Beep` | Crisp attention blip on `!` callouts |
+| **1980s / VHS Rewind Texture** | `Synth Sounds\Vinyl Crackles` | Analog crackle bed during rewind/archival beats |
+| **Traffic / Border Queue Foley** | `Real Sounds\Car` & `Real Sounds\Urban` | Realistic cutaway background motion |
+| **Outdoor / Nature Ambience** | `Real Sounds\Forest` | Quiet background ambience in outdoor cutaways |
+| **Tension Bed Layer** | `Synth Sounds\Drones` | Low-volume tonal bed during crisis acts (`-26 to -22 dB`) |
+
+---
+
+## 5. Rules (Sound & Audio Mix)
+- **ALWAYS** pull real Foley/SFX from `assets/BVKER - Footsteps Foley Sound Effects/` first before falling back to synthetic `numpy` SFX.
 - **ALWAYS** keep voice mono-centered and stereo SFX/music wide around it, mastered to `-14.0 LUFS` and `-1.5 to -1.0 dBTP` via 2-pass linear `loudnorm`.
 - **ALWAYS** strip dead internal TTS pauses (`silenceremove`) while preserving the `0.65–0.75 s` comedic beat before the final callback line.
 - **ALWAYS** land the first loud SFX whoosh by `0.35 s`.
