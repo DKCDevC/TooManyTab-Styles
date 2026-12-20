@@ -125,3 +125,10 @@
     - **Dual Symmetrical Engineering Cross-Sections:** reuse the exact same layered soil strata + pebble/riprap SVG cross-section twice — dark storm surge (`L* 26–34`, rain, water ruler) followed by sunlit reconstruction (`L* 62.1`, curved seawall, jacked-up stilt houses).
     - **Vintage Parchment Historical Base** for `1880s–1940s` historical arcs (`L* 38–56`, `Sat 52–84`, vignette `30–35%`, serif cream year stamps) using the 5-layer Pure-Code recipe in [EDITING_PACING_VFX.md](references/EDITING_PACING_VFX.md) Section 6.
     - **Dual-Unit Rotated Distance/Height Labels** (yellow primary imperial + white metric sub-label: `41 mi / 66 km`, `17.0 ft / 5.2 m`), **golden city-grid bloom**, **spark-trail telegraph projectile**, **barrier-island crowd-dot row (`6,000+`)**, and **exact same recurring tourist** callback on the modern beach.
+
+### Rule #13 — Smooth Eased Purposeful Camera Glides (No Ping-Pong Panning) (2026-12-20)
+- **Trigger / Context:** User feedback on `bir_tawil_toomanytabs_final.mp4` (`flow_moving_pct 72.4%`): camera ping-ponged back and forth too fast/frequently with linear `interpolate` keyframes just to push `flow_moving_pct` higher.
+- **Rule:**
+  - **NEVER** add artificial back-and-forth ("ping-pong") panning or frantic jittery zooms just to inflate `flow_moving_pct`. **Calm, readable storytelling ALWAYS beats chasing a higher optical-flow number.**
+  - **NEVER** use raw linear `interpolate` with sharp direction reversals across consecutive map keyframes.
+  - **ALWAYS** animate map cameras with **smooth easing (`Easing.inOut(Easing.cubic)` or `Easing.bezier(0.37, 0, 0.63, 1)`)**, traveling in **one clear purposeful direction per beat** (macro → subject → next landmark) with gentle `0.5–1.5 s` settling breathes so `flow_moving_pct` lands naturally around **`35–55%`** (matching the calm poise of the 3 viral refs).
